@@ -1,0 +1,24 @@
+# Try the production image locally (offline planner, SQLite, Redis for the rate limits):
+#   docker compose -f deploy/docker-compose.yml up --build      then open http://127.0.0.1:8000
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      DJANGO_DEBUG: "1"
+      AGENT_BACKEND: offline
+      SIGNUP_ENABLED: "1"
+      OPERATOR_NAME: Local test
+      CONTACT_EMAIL: test@example.com
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - var:/srv/var
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
+volumes:
+  var:

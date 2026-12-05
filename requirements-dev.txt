@@ -1,0 +1,5 @@
+# Everything to run the website's tests and linters.
+-r app/requirements.txt
+pytest>=8
+ruff>=0.6
+fakeredis[lua]>=2,<3

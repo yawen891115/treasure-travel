@@ -1,0 +1,19 @@
+{% extends "planner/page.html" %}
+{% block title %}Terms{% endblock %}
+{% block content %}
+<h1>Terms of use</h1>
+<p class="muted">Last updated 2026-12-05. {{ operator }} runs Treasure Travel.{% if contact_email %} Contact: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.{% endif %}</p>
+
+<h2>What this is</h2>
+<p>Treasure Travel suggests day trips. Opening hours, prices and travel times are estimates, so check them before you go. The service is provided as is, with no promise that a plan is accurate, complete or available.</p>
+
+<h2>Fair use</h2>
+<ul>
+  <li>{% if signup_enabled %}Each account can make {{ daily_limit }} plans a day. {% endif %}Limits may change, and the service may pause when the day's capacity runs out.</li>
+  <li>Do not try to get around these limits, probe the service for weaknesses, or load it with automated requests.</li>
+  <li>We may limit or close accounts that do.</li>
+</ul>
+
+<h2>Your content</h2>
+<p>You own what you type. You allow us to process it to make your plan, as described in the <a href="/privacy">privacy page</a>. Do not enter anything you would not want processed that way.</p>
+{% endblock %}

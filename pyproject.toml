@@ -1,9 +1,10 @@
 [tool.ruff]
 line-length = 100
-extend-exclude = ["web/planner/migrations"]
+extend-exclude = ["app/planner/migrations", "demo/node_modules", "mobile/node_modules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["app/tests", "benchmark/tests"]
+pythonpath = ["app", "benchmark", "app/tests"]  # benchmark tests reuse the app test stubs
