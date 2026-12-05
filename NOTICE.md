@@ -1,9 +1,7 @@
-# Data and license notice
+# Data and licence notice
 
-This source release deliberately excludes API credentials, databases, raw/processed review datasets, user-level evaluation rows and trained artifacts.
+The website plans over `app/data/boston_places.json`: 38 real Boston landmarks at approximate coordinates, with opening hours, prices and visit lengths written as estimates for this project. The demo's map uses tiles from OpenStreetMap contributors and CARTO, and the built page includes the licence texts of Leaflet (BSD 2-Clause) and the Overpass font (SIL OFL 1.1).
 
-The static demo includes 38 Boston places with approximate coordinates and estimated hours, costs and visit durations. The walking maps use tiles from OpenStreetMap contributors and CARTO. The standalone HTML includes the license notices for Leaflet (BSD 2-Clause) and Overpass (SIL Open Font License 1.1).
+`benchmark/` ran on UCSD Google Local reviews and Boston GIS data downloaded for local research. The data source asks for citations of UCTopic (ACL 2022) and Personalized Showcases (SIGIR 2023). This repository does not contain or redistribute that data, and the website does not use it. Check the source terms before reusing it, especially for commercial use.
 
-The separate historical benchmark used UCSD Google Local and Boston GIS data downloaded for local research. The source requests citations to UCTopic (ACL 2022) and Personalized Showcases (SIGIR 2023). The release does not redistribute those data or claim commercial redistribution rights. Review source terms before downloading or reusing them.
-
-Dependency and template licenses remain with their respective owners. The mobile template's included LICENSE applies to the material covered by that license, not automatically to this entire project. No new project-wide open-source license is granted by this notice.
+No credentials, databases or trained artifacts are included. Dependency and template licences remain with their owners; `mobile/LICENSE` covers the material it names. No project-wide open-source licence is granted by this notice.

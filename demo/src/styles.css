@@ -89,7 +89,6 @@ h1 { font-size: clamp(30px, 2.9vw, 40px); font-weight: 800; letter-spacing: -0.0
 .ask-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .engine-note { margin: 0; font-size: 13px; color: var(--slate); line-height: 1.4; }
 .engine-note::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--granite); vertical-align: 1px; }
-.engine-note.ai::before { background: var(--teal); }
 .btn-primary {
   flex: none;
   border: 0; border-radius: 10px;
@@ -134,8 +133,6 @@ h1 { font-size: clamp(30px, 2.9vw, 40px); font-weight: 800; letter-spacing: -0.0
 /* ---------------------------------------------------------------- route */
 .route-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--hair); padding-top: 22px; }
 .route-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
-.engine-badge { font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 9px; background: #e4e9ec; color: var(--slate); }
-.engine-badge.ai { background: var(--teal-wash); color: var(--teal); }
 
 .totals { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 4px 26px; margin: 14px 0 20px; }
 .totals div { display: flex; flex-direction: column; }
@@ -178,11 +175,6 @@ h1 { font-size: clamp(30px, 2.9vw, 40px); font-weight: 800; letter-spacing: -0.0
 .checks .bad .ico { color: var(--bad); }
 .checks .info .ico { color: var(--warn); }
 
-.trace { margin-top: 18px; background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; padding: 10px 14px; }
-.trace summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--teal); }
-.trace ol { margin: 10px 0 4px; padding-left: 22px; font-size: 14px; display: grid; gap: 4px; }
-.trace li.fail { color: var(--bad); }
-.trace-meta { margin: 6px 0 0; font-size: 13px; color: var(--slate); }
 
 /* ---------------------------------------------------------------- map markers */
 .stop-pin {

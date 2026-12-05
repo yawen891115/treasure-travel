@@ -4,8 +4,6 @@ import {
 } from "./core.js";
 import { renderCharts } from "./charts.js";
 
-const CONFIG = window.TT_CONFIG || {};
-const API = /^https?:\/\//.test(CONFIG.apiBase || "") ? CONFIG.apiBase.replace(/\/$/, "") : "";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (sel) => document.querySelector(sel);
 
@@ -24,36 +22,16 @@ function el(tag, attrs = {}, ...children) {
 
 const state = {
   constraints: normalizeConstraints(DEFAULTS),
-  stopIds: [], legs: {}, reasons: {}, notes: [],
-  engine: "rules", model: "", trace: [], usage: null, rounds: 0, walkSource: "estimate",
+  stopIds: [], reasons: {}, notes: [],
   locked: [], excluded: [], history: [], query: "",
-  ai: API ? "checking" : "off",
-  busy: false,
-};
-
-const ENGINE_NOTES = {
-  off: "AI planning isn't connected on this copy, so the rule planner answers.",
-  checking: "Connecting to the AI planner…",
-  ready: "Requests go to a Claude agent that checks every stop before it answers.",
-  down: "The AI planner isn't reachable right now, so the rule planner answers.",
-};
-const AGENT_ERRORS = {
-  rate_limited: "the demo's hourly limit was reached",
-  model_busy: "the model is busy",
-  ai_not_configured: "no API key is set on the server",
-  agent_failed: "the agent hit an error",
-  origin_not_allowed: "this site isn't on the agent's allowed list",
 };
 
 // ---------------------------------------------------------------- planning
 
 function applyRules(result) {
   state.stopIds = result.stopIds;
-  state.legs = {};
   state.reasons = result.reasons;
   state.notes = result.notes;
-  state.engine = "rules";
-  state.trace = []; state.usage = null; state.rounds = 0; state.walkSource = "estimate";
 }
 
 function replanWithRules() {
@@ -61,7 +39,7 @@ function replanWithRules() {
   render({ animate: true });
 }
 
-function offlineAnswer(text, prefix = "") {
+function answer(text) {
   const p = parseRequest(text, state.constraints);
   if (p.reset) { state.locked = []; state.excluded = []; state.query = ""; }
   for (const id of p.exclude) {
@@ -79,86 +57,27 @@ function offlineAnswer(text, prefix = "") {
   const changed = p.changes.length
     ? `Updated ${p.changes.join(", ")}. `
     : "I matched your words against the place descriptions. ";
-  const reply = `${prefix ? `${prefix} ` : ""}${changed}${describePlan(result)}${result.notes.length ? ` ${result.notes.join(" ")}` : ""}`;
-  addMessage("agent", reply, "rules");
+  const reply = `${changed}${describePlan(result)}${result.notes.length ? ` ${result.notes.join(" ")}` : ""}`;
+  addMessage("agent", reply);
   state.history.push({ role: "assistant", text: reply });
   render({ animate: true });
 }
 
-async function callAgent(text) {
-  const res = await fetch(`${API}/api/plan`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      message: text,
-      history: state.history.slice(-13, -1),
-      constraints: state.constraints,
-      current: state.stopIds,
-      locked: state.locked,
-      excluded: state.excluded,
-    }),
-    signal: AbortSignal.timeout(90000),
-  });
-  let data = null;
-  try { data = await res.json(); } catch { /* not JSON */ }
-  if (!res.ok || !data || !data.ok) throw new Error(AGENT_ERRORS[data?.error] || `the server answered ${res.status}`);
-  return data;
-}
-
-function applyAgent(res) {
-  state.constraints = normalizeConstraints(res.constraints);
-  state.stopIds = (res.stopIds || []).filter((id) => PLACE_BY_ID[id]);
-  state.legs = res.legs || {};
-  state.reasons = res.reasons || {};
-  state.notes = [];
-  state.engine = res.fallback ? "fallback" : "claude";
-  state.model = res.model || "";
-  state.trace = Array.isArray(res.trace) ? res.trace : [];
-  state.usage = res.usage || null;
-  state.rounds = res.rounds || 0;
-  state.walkSource = res.walkSource || "estimate";
-  const reply = res.reply || describePlan({ schedule: currentSchedule() });
-  addMessage("agent", reply, res.fallback ? "rules" : "claude");
-  state.history.push({ role: "assistant", text: reply });
-  render({ animate: true });
-}
-
-async function ask(raw) {
+function ask(raw) {
   const text = String(raw || "").trim().slice(0, 600);
-  if (!text || state.busy) return;
+  if (!text) return;
   addMessage("user", text);
   state.history.push({ role: "user", text });
   $("#ask-input").value = "";
-  if (state.ai !== "ready") { offlineAnswer(text); return; }
-  setBusy(true);
-  const pending = el("p", { class: "msg msg-pending", text: "Planning with Claude and checking each stop…" });
-  $("#convo").append(pending);
-  try {
-    applyAgent(await callAgent(text));
-  } catch (err) {
-    offlineAnswer(text, `The AI planner didn't answer (${err.message}), so the rule planner did.`);
-  } finally {
-    pending.remove();
-    setBusy(false);
-  }
-}
-
-function setBusy(on) {
-  state.busy = on;
-  $("#ask-btn").disabled = on;
-  $("#ask-btn").textContent = on ? "Planning…" : (state.history.length ? "Update plan" : "Plan my day");
-  for (const b of document.querySelectorAll(".chip")) b.disabled = on;
+  answer(text);
 }
 
 // ---------------------------------------------------------------- conversation
 
-function addMessage(who, text, engine) {
+function addMessage(who, text) {
   const convo = $("#convo");
   if (who === "user") convo.append(el("p", { class: "msg msg-user", text }));
-  else {
-    convo.append(el("p", { class: `msg msg-agent ${engine === "claude" ? "" : "rules"}` },
-      el("span", { class: "who", text: engine === "claude" ? "Claude agent" : "Rule planner" }), text));
-  }
+  else convo.append(el("p", { class: "msg msg-agent rules" }, el("span", { class: "who", text: "Rule planner" }), text));
   while (convo.children.length > 8) convo.firstElementChild.remove();
 }
 
@@ -203,7 +122,7 @@ function buildLimitsForm() {
 // ---------------------------------------------------------------- route list
 
 function currentSchedule() {
-  return schedule(state.stopIds, state.constraints, { legs: state.legs });
+  return schedule(state.stopIds, state.constraints);
 }
 
 function toggleKeep(id) {
@@ -245,10 +164,9 @@ function renderTrail(s, animate) {
     ol.append(el("li", {}, el("p", { class: "empty", text: "No stop fits these limits. Try a later finish, a bigger budget or a longer walk." })));
     return;
   }
-  const live = state.walkSource === "google";
   s.stops.forEach((st, i) => {
     const p = PLACE_BY_ID[st.id];
-    const legText = `${st.walk} min walk${live ? " (Google Maps)" : ""}${st.wait >= 10 ? `, then ${st.wait} min until it opens` : ""}`;
+    const legText = `${st.walk} min walk${st.wait >= 10 ? `, then ${st.wait} min until it opens` : ""}`;
     ol.append(el("li", { class: "leg" },
       el("span", { class: "t" }), el("span", { class: "rail" }),
       el("div", { class: "body", text: legText })));
@@ -308,28 +226,6 @@ function renderChecks(s) {
   for (const n of state.notes) row("info", n);
 }
 
-function renderTrace() {
-  const box = $("#trace");
-  const isAgent = state.engine !== "rules" && state.trace.length;
-  box.hidden = !isAgent;
-  if (!isAgent) return;
-  $("#trace-summary").textContent = `How the agent built this plan (${state.trace.length} steps)`;
-  const ol = $("#trace-list");
-  ol.textContent = "";
-  for (const t of state.trace) ol.append(el("li", { class: t.ok ? "" : "fail", text: t.summary }));
-  const tokens = state.usage ? (state.usage.input_tokens || 0) + (state.usage.output_tokens || 0) : 0;
-  $("#trace-meta").textContent = `${state.model || "Claude"}, ${state.rounds} model calls, ${tokens.toLocaleString()} tokens. Walking times: ${state.walkSource === "google" ? "Google Maps walking routes" : "straight-line estimates"}. Every submitted plan is re-checked by the same validator as the rule planner.`;
-}
-
-function renderEngine() {
-  const note = $("#engine-note");
-  note.textContent = ENGINE_NOTES[state.ai];
-  note.className = `engine-note${state.ai === "ready" ? " ai" : ""}`;
-  const badge = $("#engine-badge");
-  badge.textContent = state.engine === "claude" ? "Planned by Claude" : state.engine === "fallback" ? "Rule planner (agent fallback)" : "Rule planner";
-  badge.className = `engine-badge${state.engine === "claude" ? " ai" : ""}`;
-}
-
 function renderChips() {
   const c = state.constraints;
   const s = currentSchedule();
@@ -342,20 +238,18 @@ function renderChips() {
   if (c.stops > 2) ideas.push("Fewer stops");
   const box = $("#chips");
   box.textContent = "";
-  for (const text of ideas.slice(0, 5)) box.append(el("button", { type: "button", class: "chip", text, disabled: state.busy, onclick: () => ask(text) }));
+  for (const text of ideas.slice(0, 5)) box.append(el("button", { type: "button", class: "chip", text, onclick: () => ask(text) }));
 }
 
 function render({ animate = false } = {}) {
   const s = currentSchedule();
-  renderEngine();
   renderTotals(s);
   renderTrail(s, animate);
   renderChecks(s);
-  renderTrace();
   renderChips();
   syncLimitsForm();
   drawMap(s, animate);
-  $("#ask-btn").textContent = state.busy ? "Planning…" : (state.history.length ? "Update plan" : "Plan my day");
+  $("#ask-btn").textContent = state.history.length ? "Update plan" : "Plan my day";
 }
 
 // ---------------------------------------------------------------- map
@@ -457,18 +351,6 @@ function setActive(id) {
 
 // ---------------------------------------------------------------- start
 
-async function checkAgent() {
-  if (!API) return;
-  try {
-    const res = await fetch(`${API}/api/health`, { signal: AbortSignal.timeout(8000) });
-    const data = await res.json();
-    state.ai = res.ok && data.ok && data.ai ? "ready" : "down";
-  } catch {
-    state.ai = "down";
-  }
-  renderEngine();
-}
-
 function start() {
   buildLimitsForm();
   try { initMap(); } catch { $("#map-fallback").hidden = false; }
@@ -481,7 +363,6 @@ function start() {
   renderCharts();
   let t = 0;
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderCharts, 150); });
-  checkAgent();
 }
 
 start();

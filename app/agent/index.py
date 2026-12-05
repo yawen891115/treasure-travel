@@ -1,0 +1,146 @@
+"""The place catalog the planner searches: text search over places, with hours and costs.
+
+``Catalog`` loads the curated Boston places in ``app/data/boston_places.json`` (our own data, so
+the product can ship it). ``PlaceIndex`` is the shared search logic; the research benchmark
+subclasses it to search a catalog built from the UCSD reviews (``benchmark/src/serving.py``).
+"""
+
+import difflib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+from agent.constraints import DAYS, estimate_travel_minutes, is_open, parse_hours, place_cost
+from sklearn.preprocessing import normalize
+
+DEFAULT_CATALOG = Path(__file__).resolve().parents[1] / "data" / "boston_places.json"
+
+# Relevance first; popularity and rating only break near-ties. Hand-set: there is no labelled
+# query-to-place data to tune them on.
+QUERY_WEIGHTS = {"match": 1.0, "pop": 0.15, "rating": 0.10}
+
+
+class PlaceIndex:
+    """Search over ``places`` (one row per place). Subclasses fill in the attributes below."""
+
+    places: pd.DataFrame  # gmap_id, name, categories, price, lat, lng, hours
+    vectorizer: TfidfVectorizer
+    place_matrix: object  # L2-normalised TF-IDF rows, one per place
+    pop_z: np.ndarray
+    rating_z: np.ndarray
+    hours: list
+    by_id: dict
+
+    def find_by_name(self, name):
+        """Look a place up by (part of) its name, e.g. 'Museum of Fine Arts'. None if no match."""
+        names = self.places["name"]
+        exact = names[names.str.lower() == str(name).strip().lower()]
+        if len(exact):
+            return self.describe(int(exact.index[0]))
+        hits = names[names.str.contains(str(name).strip(), case=False, regex=False)]
+        if len(hits):
+            return self.describe(int(hits.index[0]))
+        close = difflib.get_close_matches(str(name), names.tolist(), n=1, cutoff=0.6)
+        return self.describe(int(names[names == close[0]].index[0])) if close else None
+
+    def describe(self, item):
+        row = self.places.iloc[item]
+        return {
+            "place_id": row["gmap_id"],
+            "name": row["name"],
+            "categories": row["categories"],
+            "price_level": row["price"] or "unknown",
+            "est_cost_per_person": place_cost(row),
+            "lat": round(float(row["lat"]), 5),
+            "lng": round(float(row["lng"]), 5),
+        }
+
+    def search(
+        self,
+        query,
+        near=None,
+        max_minutes=None,
+        mode="walk",
+        k=8,
+        exclude=(),
+        weekday=None,
+        start_min=None,
+        visit_min=60,
+    ):
+        """Rank places for a text query; optionally only places near a point / open at a time."""
+        if k <= 0:
+            return []
+        q = normalize(self.vectorizer.transform([query]))
+        match = (self.place_matrix @ q.T).toarray().ravel()  # cosine similarity, 0..1
+        w = QUERY_WEIGHTS
+        score = (
+            w["match"] * match / (match.max() + 1e-9)
+            + w["pop"] * np.clip(self.pop_z, -2, 2)
+            + w["rating"] * np.clip(self.rating_z, -2, 2)
+        )
+        excluded = {self.by_id[p] for p in exclude if p in self.by_id}
+        results = []
+        for item in np.argsort(-score):
+            if item in excluded or match[item] <= 0:
+                continue
+            if near is not None and max_minutes is not None:
+                minutes = estimate_travel_minutes(
+                    near[0],
+                    near[1],
+                    self.places["lat"].iat[item],
+                    self.places["lng"].iat[item],
+                    mode,
+                )
+                if minutes > max_minutes:
+                    continue
+            if weekday is not None and start_min is not None:
+                if is_open(self.hours[item], weekday, start_min, start_min + visit_min) is False:
+                    continue
+            results.append(self.describe(item))
+            if len(results) == k:
+                break
+        return results
+
+
+class Catalog(PlaceIndex):
+    """The curated Boston places: hours, per-person cost and visit length are our own estimates."""
+
+    def __init__(self, path=DEFAULT_CATALOG):
+        data = json.loads(Path(path).read_text())
+        rows = [
+            {
+                "gmap_id": p["id"],
+                "name": p["name"],
+                "categories": ", ".join(p["tags"]),
+                "price": "",
+                "lat": p["lat"],
+                "lng": p["lng"],
+                "hours": [[day.title(), f"{p['open']}-{p['close']}"] for day in DAYS],
+                "cost": float(p["cost_per_person"]),
+                "visit_minutes": int(p["visit_minutes"]),
+                "area": p["area"],
+                "description": p["description"],
+            }
+            for p in data["places"]
+        ]
+        self.places = pd.DataFrame(rows)
+        self.origins = data["origins"]
+        self.city = data["city"]
+        text = (
+            self.places["name"]
+            + " "
+            + self.places["categories"]
+            + " "
+            + self.places["area"]
+            + " "
+            + self.places["description"]
+        )
+        self.vectorizer = TfidfVectorizer(stop_words="english", sublinear_tf=True)
+        self.place_matrix = self.vectorizer.fit_transform(text)
+        self.pop_z = np.zeros(len(rows))  # the curated list has no popularity or rating signal
+        self.rating_z = np.zeros(len(rows))
+        self.hours = [parse_hours(h) for h in self.places["hours"]]
+        self.by_id = {pid: i for i, pid in enumerate(self.places["gmap_id"])}
