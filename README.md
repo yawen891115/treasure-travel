@@ -2,7 +2,7 @@
 
 A day-trip planner. Say who is going, when, your budget and what you like; it returns a schedule where every stop is open when you arrive, the total fits your budget and no walk is longer than you allow. A free rule-based planner works offline, and an optional Claude agent builds plans with tools and is checked by the same validator.
 
-**Demo:** one static page with the rule-based planner over 38 Boston places (`demo/`, link added once published).
+**[Live demo](https://claude.ai/artifact/8EVqRbsWzXnT6ukGgxUGA4)** (rule-based planner over 38 Boston places; source in [demo/](demo/)).
 
 ```bash
 pip install -r app/requirements.txt
