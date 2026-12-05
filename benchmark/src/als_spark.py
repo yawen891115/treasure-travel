@@ -5,6 +5,7 @@ user_vector . place_vector is high for places the user would visit.
 """
 
 import os
+import tempfile
 
 import numpy as np
 
@@ -28,11 +29,14 @@ def train_als(train, n_users, n_items, rank=32, reg=0.1, alpha=10.0, iterations=
         SparkSession.builder.master("local[*]")
         .appName("treasure-travel-als")
         .config("spark.driver.memory", "4g")
+        .config("spark.driver.extraJavaOptions", "-Xss16m")  # deep task graphs overflow 1 MB stacks
         .config("spark.ui.showConsoleProgress", "false")
         .config("spark.sql.execution.arrow.pyspark.enabled", "true")  # fast pandas <-> Spark
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("ERROR")
+    checkpoints = tempfile.TemporaryDirectory()  # lets ALS cut its lineage every few iterations
+    spark.sparkContext.setCheckpointDir(checkpoints.name)
     try:
         # Implicit ALS uses positive strengths as likes and negative strengths as dislikes.
         # Ratings >= 4 match the evaluation definition of positive preference.
@@ -48,6 +52,7 @@ def train_als(train, n_users, n_items, rank=32, reg=0.1, alpha=10.0, iterations=
             regParam=reg,
             alpha=alpha,
             maxIter=iterations,
+            checkpointInterval=3,
             implicitPrefs=True,
             coldStartStrategy="drop",
             seed=seed,
@@ -57,6 +62,7 @@ def train_als(train, n_users, n_items, rank=32, reg=0.1, alpha=10.0, iterations=
         item_factors = _to_matrix(model.itemFactors, n_items, rank)
     finally:
         spark.stop()
+        checkpoints.cleanup()
     return user_factors, item_factors
 
 

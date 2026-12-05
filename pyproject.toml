@@ -7,4 +7,4 @@ select = ["E", "F", "W"]
 
 [tool.pytest.ini_options]
 testpaths = ["app/tests", "benchmark/tests"]
-pythonpath = ["app", "benchmark"]
+pythonpath = ["app", "benchmark", "app/tests"]  # benchmark tests reuse the app test stubs
