@@ -4,6 +4,8 @@ A day-trip planner. Say who is going, when, your budget and what you like; it re
 
 **[Live demo](https://claude.ai/artifact/8EVqRbsWzXnT6ukGgxUGA4)** (rule-based planner over 38 Boston places; source in [demo/](demo/)).
 
+*Written in 2026 for the 2024–25 Treasure Travel project; no usage data from the original launch is included.*
+
 ```bash
 pip install -r app/requirements.txt
 python app/manage.py migrate
