@@ -125,8 +125,15 @@ class PlaceIndex:
         return results
 
 
+def weekly_hours(place):
+    """[["Monday", "10:00-17:00"], ...]: the usual window, with the place's per-day exceptions."""
+    usual = f"{place['open']}-{place['close']}"
+    exceptions = place.get("hours_by_day", {})
+    return [[day.title(), exceptions.get(day[:3], usual)] for day in DAYS]
+
+
 class Catalog(PlaceIndex):
-    """The curated Boston places: hours, per-person cost and visit length are our own estimates."""
+    """The curated Boston places; each records what was checked on its official page."""
 
     def __init__(self, path=DEFAULT_CATALOG):
         data = json.loads(Path(path).read_text())
@@ -138,7 +145,7 @@ class Catalog(PlaceIndex):
                 "price": "",
                 "lat": p["lat"],
                 "lng": p["lng"],
-                "hours": [[day.title(), f"{p['open']}-{p['close']}"] for day in DAYS],
+                "hours": weekly_hours(p),
                 "cost": float(p["cost_per_person"]),
                 "visit_minutes": int(p["visit_minutes"]),
                 "area": p["area"],

@@ -1,6 +1,6 @@
 {
  "city": "Boston, MA",
- "note": "Real Boston landmarks at approximate coordinates. Opening hours, prices and visit lengths are estimates written for this project, not live data. Verify before you go.",
+ "note": "Real Boston places at approximate coordinates. Each place says what was checked against its official page (verified, source, checked); the rest are estimates written for this project. Hours change with the season: check before you go.",
  "interests": [
   "history",
   "art",
@@ -60,7 +60,8 @@
    "close": "23:00",
    "visit_minutes": 35,
    "cost_per_person": 0,
-   "description": "The oldest public park in the US and the start of the Freedom Trail."
+   "description": "The oldest public park in the US and the start of the Freedom Trail.",
+   "verified": []
   },
   {
    "id": "public-garden",
@@ -76,7 +77,8 @@
    "close": "23:00",
    "visit_minutes": 35,
    "cost_per_person": 0,
-   "description": "Victorian garden with a lagoon, weeping willows and the seasonal Swan Boats."
+   "description": "Victorian garden with a lagoon, weeping willows and the seasonal Swan Boats.",
+   "verified": []
   },
   {
    "id": "state-house",
@@ -92,7 +94,18 @@
    "close": "15:30",
    "visit_minutes": 30,
    "cost_per_person": 0,
-   "description": "Gold-domed seat of state government, with free guided tours on weekdays."
+   "description": "Gold-domed seat of state government, with free guided tours on weekdays.",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "hours_by_day": {
+    "sat": "closed",
+    "sun": "closed"
+   },
+   "source": "https://www.sec.state.ma.us/divisions/state-house-tours/schedule-tour.htm",
+   "checked": "2026-12-06",
+   "note": "Free tours run weekdays 10:00-15:30; the building is closed on weekends and state holidays."
   },
   {
    "id": "granary",
@@ -104,10 +117,16 @@
     "history"
    ],
    "open": "09:00",
-   "close": "16:30",
+   "close": "16:00",
    "visit_minutes": 20,
    "cost_per_person": 0,
-   "description": "Burying ground where Samuel Adams, John Hancock and Paul Revere rest."
+   "description": "Burying ground where Samuel Adams, John Hancock and Paul Revere rest.",
+   "verified": [
+    "hours"
+   ],
+   "source": "https://www.boston.gov/cemeteries/granary-burying-ground",
+   "checked": "2026-12-06",
+   "note": "City of Boston lists 'about 9-4' daily."
   },
   {
    "id": "kings-chapel",
@@ -120,10 +139,23 @@
     "architecture"
    ],
    "open": "10:00",
-   "close": "16:30",
+   "close": "17:00",
    "visit_minutes": 25,
    "cost_per_person": 0,
-   "description": "1754 granite chapel beside the city's oldest burying ground."
+   "description": "1754 granite chapel beside the city's oldest burying ground.",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "hours_by_day": {
+    "mon": "closed",
+    "tue": "closed",
+    "wed": "closed",
+    "sun": "closed"
+   },
+   "source": "https://www.kings-chapel.org/",
+   "checked": "2026-12-06",
+   "note": "Seasonal and changes monthly: the site lists Thu-Sat 10:00-17:00 now (Mondays were added in November). Entry $5."
   },
   {
    "id": "old-south",
@@ -138,7 +170,13 @@
    "close": "17:00",
    "visit_minutes": 35,
    "cost_per_person": 15,
-   "description": "Meeting house where the debate that led to the Boston Tea Party took place."
+   "description": "Meeting house where the debate that led to the Boston Tea Party took place.",
+   "source": "https://revolutionaryspaces.org/visit/hours/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours"
+   ],
+   "note": "One ticket covers the Old State House and Old South Meeting House."
   },
   {
    "id": "old-state-house",
@@ -154,7 +192,13 @@
    "close": "17:00",
    "visit_minutes": 45,
    "cost_per_person": 15,
-   "description": "Boston's oldest public building, with the Boston Massacre site outside."
+   "description": "Boston's oldest public building, with the Boston Massacre site outside.",
+   "source": "https://revolutionaryspaces.org/visit/hours/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours"
+   ],
+   "note": "One ticket covers the Old State House and Old South Meeting House."
   },
   {
    "id": "faneuil-hall",
@@ -171,7 +215,9 @@
    "close": "21:00",
    "visit_minutes": 45,
    "cost_per_person": 15,
-   "description": "Historic market hall with Quincy Market's food stalls right behind it."
+   "description": "Historic market hall with Quincy Market's food stalls right behind it.",
+   "verified": [],
+   "note": "Sources disagree: the National Park Service lists the Great Hall Tue-Sat 10:00-16:30 (Monday closed); the Freedom Trail page lists the building Mon-Sat 10:00-20:00, Sun 10:00-18:00. Kept as an estimate."
   },
   {
    "id": "paul-revere",
@@ -183,10 +229,17 @@
     "history"
    ],
    "open": "10:00",
-   "close": "17:00",
+   "close": "16:15",
    "visit_minutes": 30,
    "cost_per_person": 6,
-   "description": "Paul Revere's 17th-century home, the oldest house in downtown Boston."
+   "description": "Paul Revere's 17th-century home, the oldest house in downtown Boston.",
+   "source": "https://www.paulreverehouse.org/hours-prices/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Nov 1-Apr 14: 10:00-16:15, closed Mondays in Jan-Mar; Apr 15-Oct 31: 10:00-17:15 daily."
   },
   {
    "id": "old-north",
@@ -202,7 +255,18 @@
    "close": "17:00",
    "visit_minutes": 30,
    "cost_per_person": 10,
-   "description": "The steeple where two lanterns signaled the British were coming by sea."
+   "description": "The steeple where two lanterns signaled the British were coming by sea.",
+   "hours_by_day": {
+    "mon": "closed",
+    "sun": "12:30-17:00"
+   },
+   "source": "https://www.oldnorth.com/visit/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Closed to tourism in January and February. $15 with the Bell Chamber tour."
   },
   {
    "id": "copps-hill",
@@ -215,10 +279,16 @@
     "views"
    ],
    "open": "09:00",
-   "close": "17:00",
+   "close": "16:00",
    "visit_minutes": 15,
    "cost_per_person": 0,
-   "description": "Hilltop burying ground looking across the harbor to Charlestown."
+   "description": "Hilltop burying ground looking across the harbor to Charlestown.",
+   "verified": [
+    "hours"
+   ],
+   "source": "https://www.boston.gov/departments/parks-and-recreation/historic-burying-grounds-initiative",
+   "checked": "2026-12-06",
+   "note": "City of Boston lists 'about 9-4' daily."
   },
   {
    "id": "uss-constitution",
@@ -234,7 +304,18 @@
    "close": "16:00",
    "visit_minutes": 45,
    "cost_per_person": 0,
-   "description": "The oldest commissioned warship afloat, docked at the Charlestown Navy Yard."
+   "description": "The oldest commissioned warship afloat, docked at the Charlestown Navy Yard.",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "hours_by_day": {
+    "mon": "closed",
+    "tue": "closed"
+   },
+   "source": "https://www.navy.mil/USS-CONSTITUTION/Hours-Visitor-Info/",
+   "checked": "2026-12-06",
+   "note": "Ship tours Wed-Sun 10:00-16:00, free, photo ID needed; the Navy can close it for weather or operations. The separate USS Constitution Museum is open daily 10:00-17:00."
   },
   {
    "id": "bunker-hill",
@@ -250,7 +331,9 @@
    "close": "17:00",
    "visit_minutes": 40,
    "cost_per_person": 0,
-   "description": "A 221-foot granite obelisk; climb 294 steps for a view over the city."
+   "description": "A 221-foot granite obelisk; climb 294 steps for a view over the city.",
+   "verified": [],
+   "note": "Monument hours are published by the National Park Service as a live table that could not be read; kept as an estimate."
   },
   {
    "id": "hanover-street",
@@ -266,7 +349,8 @@
    "close": "22:00",
    "visit_minutes": 40,
    "cost_per_person": 12,
-   "description": "The North End's main street for cannoli, espresso and Italian bakeries."
+   "description": "The North End's main street for cannoli, espresso and Italian bakeries.",
+   "verified": []
   },
   {
    "id": "greenway",
@@ -283,7 +367,8 @@
    "close": "23:00",
    "visit_minutes": 30,
    "cost_per_person": 0,
-   "description": "Mile-and-a-half park with fountains, rotating public art and a carousel."
+   "description": "Mile-and-a-half park with fountains, rotating public art and a carousel.",
+   "verified": []
   },
   {
    "id": "aquarium",
@@ -299,8 +384,19 @@
    "open": "09:00",
    "close": "17:00",
    "visit_minutes": 90,
-   "cost_per_person": 38,
-   "description": "Giant ocean tank, penguins and sea turtles on Central Wharf."
+   "cost_per_person": 39,
+   "description": "Giant ocean tank, penguins and sea turtles on Central Wharf.",
+   "hours_by_day": {
+    "sat": "09:00-18:00",
+    "sun": "09:00-18:00"
+   },
+   "source": "https://www.neaq.org/visit/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Fall hours; 9:00-18:00 daily in summer and Dec 26-Jan 4. Standard adult ticket."
   },
   {
    "id": "columbus-park",
@@ -316,7 +412,8 @@
    "close": "23:00",
    "visit_minutes": 25,
    "cost_per_person": 0,
-   "description": "Harborside park with a rose garden and a long wisteria trellis."
+   "description": "Harborside park with a rose garden and a long wisteria trellis.",
+   "verified": []
   },
   {
    "id": "tea-party",
@@ -331,8 +428,15 @@
    "open": "10:00",
    "close": "17:00",
    "visit_minutes": 70,
-   "cost_per_person": 35,
-   "description": "Replica ships and a museum where you throw tea into the harbor yourself."
+   "cost_per_person": 36,
+   "description": "Replica ships and a museum where you throw tea into the harbor yourself.",
+   "source": "https://www.bostonteapartyship.com/boston-tea-party-museum-rates-reservations",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Off-season: last tour at 4 pm; in season (Apr-Oct) the last tour is at 5 pm. Closed Thanksgiving and Christmas. Price is the starting adult ticket."
   },
   {
    "id": "childrens-museum",
@@ -345,10 +449,20 @@
     "science"
    ],
    "open": "09:00",
-   "close": "17:00",
+   "close": "16:00",
    "visit_minutes": 90,
-   "cost_per_person": 22,
-   "description": "Hands-on museum on Fort Point Channel, best for kids under ten."
+   "cost_per_person": 24,
+   "description": "Hands-on museum on Fort Point Channel, best for kids under ten.",
+   "hours_by_day": {
+    "tue": "closed"
+   },
+   "source": "https://bostonchildrensmuseum.org/visit/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Opens at 10:00 on the first Saturday of the month; open daily in summer."
   },
   {
    "id": "ica",
@@ -364,7 +478,19 @@
    "close": "17:00",
    "visit_minutes": 75,
    "cost_per_person": 20,
-   "description": "Contemporary art in a glass building cantilevered over the harbor."
+   "description": "Contemporary art in a glass building cantilevered over the harbor.",
+   "hours_by_day": {
+    "mon": "closed",
+    "thu": "10:00-21:00",
+    "fri": "10:00-21:00"
+   },
+   "source": "https://www.icaboston.org/visit/",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Free Thursday 5-9 pm; closes at 5 pm on the first Friday of the month."
   },
   {
    "id": "fan-pier",
@@ -380,7 +506,8 @@
    "close": "23:00",
    "visit_minutes": 25,
    "cost_per_person": 0,
-   "description": "Open harbor views from Fan Pier, with planes landing across the water."
+   "description": "Open harbor views from Fan Pier, with planes landing across the water.",
+   "verified": []
   },
   {
    "id": "chinatown",
@@ -395,7 +522,8 @@
    "close": "22:00",
    "visit_minutes": 60,
    "cost_per_person": 20,
-   "description": "The paifang gate and blocks of dim sum, bakeries and noodle shops."
+   "description": "The paifang gate and blocks of dim sum, bakeries and noodle shops.",
+   "verified": []
   },
   {
    "id": "acorn-street",
@@ -412,7 +540,8 @@
    "close": "21:00",
    "visit_minutes": 25,
    "cost_per_person": 0,
-   "description": "Narrow cobblestone lane of rowhouses, among the most photographed in the US."
+   "description": "Narrow cobblestone lane of rowhouses, among the most photographed in the US.",
+   "verified": []
   },
   {
    "id": "charles-street",
@@ -429,7 +558,8 @@
    "close": "20:00",
    "visit_minutes": 40,
    "cost_per_person": 10,
-   "description": "Beacon Hill's gaslit main street of antique shops and small cafés."
+   "description": "Beacon Hill's gaslit main street of antique shops and small cafés.",
+   "verified": []
   },
   {
    "id": "esplanade",
@@ -445,7 +575,8 @@
    "close": "22:00",
    "visit_minutes": 40,
    "cost_per_person": 0,
-   "description": "Riverside path along the Charles with sailboats and the Hatch Shell."
+   "description": "Riverside path along the Charles with sailboats and the Hatch Shell.",
+   "verified": []
   },
   {
    "id": "museum-of-science",
@@ -460,8 +591,15 @@
    "open": "09:00",
    "close": "17:00",
    "visit_minutes": 120,
-   "cost_per_person": 32,
-   "description": "Hands-on science museum on the Charles River Dam, with a planetarium."
+   "cost_per_person": 33,
+   "description": "Hands-on science museum on the Charles River Dam, with a planetarium.",
+   "source": "https://www.mos.org/visit/hours",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Exhibit Halls adult price; other copies of the page showed $29."
   },
   {
    "id": "bpl",
@@ -475,10 +613,22 @@
     "history"
    ],
    "open": "09:00",
-   "close": "17:00",
+   "close": "20:00",
    "visit_minutes": 40,
    "cost_per_person": 0,
-   "description": "The McKim Building's courtyard, murals and grand Bates Hall reading room."
+   "description": "The McKim Building's courtyard, murals and grand Bates Hall reading room.",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "hours_by_day": {
+    "fri": "09:00-17:00",
+    "sat": "09:00-17:00",
+    "sun": "11:00-17:00"
+   },
+   "source": "https://www.bpl.org/locations/central/",
+   "checked": "2026-12-06",
+   "note": "Central Library in Copley Square; free to enter."
   },
   {
    "id": "trinity-church",
@@ -494,7 +644,17 @@
    "close": "16:30",
    "visit_minutes": 30,
    "cost_per_person": 10,
-   "description": "Romanesque landmark on Copley Square, reflected in the Hancock tower."
+   "description": "Romanesque landmark on Copley Square, reflected in the Hancock tower.",
+   "verified": [
+    "hours"
+   ],
+   "hours_by_day": {
+    "sun": "closed",
+    "mon": "closed"
+   },
+   "source": "https://www.trinitychurchboston.org/tours",
+   "checked": "2026-12-06",
+   "note": "Tours Tue-Sat 10:00-16:30 through December 2026; closed for tours Dec 24-Jan 2; Jan-Mar 2027 Wed-Sat. Price not rechecked."
   },
   {
    "id": "newbury-street",
@@ -510,7 +670,8 @@
    "close": "20:00",
    "visit_minutes": 60,
    "cost_per_person": 15,
-   "description": "Eight blocks of brownstone boutiques, galleries and cafés."
+   "description": "Eight blocks of brownstone boutiques, galleries and cafés.",
+   "verified": []
   },
   {
    "id": "view-boston",
@@ -523,10 +684,17 @@
     "family"
    ],
    "open": "10:00",
-   "close": "21:00",
+   "close": "22:00",
    "visit_minutes": 60,
    "cost_per_person": 35,
-   "description": "360-degree views from the top of the Prudential Tower."
+   "description": "360-degree views from the top of the Prudential Tower.",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "source": "https://viewboston.com/",
+   "checked": "2026-12-06",
+   "note": "Daily 10:00-22:00, last entry 21:15. Tickets from $32 plus a $3 booking fee."
   },
   {
    "id": "mfa",
@@ -540,8 +708,20 @@
    "open": "10:00",
    "close": "17:00",
    "visit_minutes": 120,
-   "cost_per_person": 27,
-   "description": "Nearly 500,000 works, from Egyptian antiquities to American paintings."
+   "cost_per_person": 30,
+   "description": "Nearly 500,000 works, from Egyptian antiquities to American paintings.",
+   "hours_by_day": {
+    "tue": "closed",
+    "thu": "10:00-22:00",
+    "fri": "10:00-22:00"
+   },
+   "source": "https://www.mfa.org/visit",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Closed some holidays."
   },
   {
    "id": "gardner",
@@ -556,8 +736,21 @@
    "open": "11:00",
    "close": "17:00",
    "visit_minutes": 75,
-   "cost_per_person": 22,
-   "description": "A Venetian-style palazzo of art built around a flowering courtyard."
+   "cost_per_person": 25,
+   "description": "A Venetian-style palazzo of art built around a flowering courtyard.",
+   "hours_by_day": {
+    "tue": "closed",
+    "thu": "11:00-21:00",
+    "sat": "10:00-17:00",
+    "sun": "10:00-17:00"
+   },
+   "source": "https://www.gardnermuseum.org/visit",
+   "checked": "2026-12-06",
+   "verified": [
+    "hours",
+    "price"
+   ],
+   "note": "Closed some holidays."
   },
   {
    "id": "fens",
@@ -572,7 +765,8 @@
    "close": "20:00",
    "visit_minutes": 30,
    "cost_per_person": 0,
-   "description": "Olmsted-designed parkland with the Kelleher Rose Garden."
+   "description": "Olmsted-designed parkland with the Kelleher Rose Garden.",
+   "verified": []
   },
   {
    "id": "fenway-park",
@@ -588,7 +782,13 @@
    "close": "17:00",
    "visit_minutes": 60,
    "cost_per_person": 25,
-   "description": "Home of the Red Sox since 1912, with ballpark tours most days."
+   "description": "Home of the Red Sox since 1912, with ballpark tours most days.",
+   "verified": [
+    "hours"
+   ],
+   "source": "https://www.mlb.com/redsox/ballpark/tours",
+   "checked": "2026-12-06",
+   "note": "Tours daily, hourly: Nov-Mar 10:00-17:00, Apr-Oct from 9:00; on game days the last tour leaves 3 hours before first pitch. Price not checked (the page lists several tours)."
   },
   {
    "id": "south-end",
@@ -605,7 +805,8 @@
    "close": "20:00",
    "visit_minutes": 40,
    "cost_per_person": 8,
-   "description": "Victorian squares, neighborhood cafés and the SoWa art district nearby."
+   "description": "Victorian squares, neighborhood cafés and the SoWa art district nearby.",
+   "verified": []
   },
   {
    "id": "public-market",
@@ -618,10 +819,22 @@
     "shopping"
    ],
    "open": "08:00",
-   "close": "19:00",
+   "close": "18:00",
    "visit_minutes": 40,
    "cost_per_person": 15,
-   "description": "Indoor market of New England food vendors next to Haymarket."
+   "description": "Indoor market of New England food vendors next to Haymarket.",
+   "verified": [
+    "hours"
+   ],
+   "hours_by_day": {
+    "wed": "08:00-20:00",
+    "thu": "08:00-20:00",
+    "fri": "08:00-20:00",
+    "sat": "08:00-20:00"
+   },
+   "source": "https://bostonpublicmarket.org/visit/",
+   "checked": "2026-12-06",
+   "note": "Sun-Tue 8-18, Wed-Sat 8-20; closed Thanksgiving and Christmas. Entry is free; the cost is a food estimate."
   },
   {
    "id": "maah",
@@ -637,7 +850,18 @@
    "close": "16:00",
    "visit_minutes": 50,
    "cost_per_person": 10,
-   "description": "Exhibits in the 1806 African Meeting House on Beacon Hill."
+   "description": "Exhibits in the 1806 African Meeting House on Beacon Hill.",
+   "verified": [
+    "hours"
+   ],
+   "hours_by_day": {
+    "mon": "closed",
+    "tue": "closed",
+    "wed": "closed"
+   },
+   "source": "https://maah.org/locations/boston-location/",
+   "checked": "2026-12-06",
+   "note": "Open Thu-Sun 10:00-16:00 with timed tickets (10:30, 11:30, 13:30, 14:30). Price not checked."
   },
   {
    "id": "comm-ave-mall",
@@ -653,7 +877,8 @@
    "close": "23:00",
    "visit_minutes": 25,
    "cost_per_person": 0,
-   "description": "Tree-lined promenade through Back Bay, dotted with statues."
+   "description": "Tree-lined promenade through Back Bay, dotted with statues.",
+   "verified": []
   }
  ]
 }

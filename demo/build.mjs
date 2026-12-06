@@ -28,8 +28,11 @@ const stripImports = (code) => code.replace(/^import\s[\s\S]*?from\s+["'][^"']+[
 const stripExports = (code) => code.replace(/^export\s+(?=(?:const|let|function|class|async)\b)/gm, "");
 const safeScript = (code) => code.replace(/<\/script/gi, "<\\/script");
 
+const catalogJson = read(join(here, "..", "app", "data", "boston_places.json"));
+const coreJs = src("core.js").replace(/^import catalog .*$/m, () => `const catalog = ${catalogJson.trim()};`);
+
 const appJs = [
-  "// core.js", stripExports(src("core.js")),
+  "// core.js", stripExports(coreJs),
   "// charts.js", stripExports(stripImports(src("charts.js"))),
   "// app.js", stripImports(src("app.js")),
 ].join("\n");

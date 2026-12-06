@@ -5,7 +5,6 @@
   "description": "Boston trip-planning demo: one static page with a rule-based planner.",
   "scripts": {
     "build": "node build.mjs",
-    "export-catalog": "node export-catalog.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
@@ -13,6 +12,6 @@
     "leaflet": "1.9.4"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

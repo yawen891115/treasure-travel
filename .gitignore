@@ -30,3 +30,4 @@ demo/node_modules/
 .idea/
 .vscode/
 *.pem
+demo/index.html
