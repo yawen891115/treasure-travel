@@ -1,61 +1,18 @@
 // Treasure Travel planning core, shared by the browser page and the serverless agent.
-// Places are real Boston landmarks. Coordinates are approximate; opening hours,
-// visit lengths and prices are estimates written for this demo, not live data.
+// Places are real Boston landmarks at approximate coordinates; see the catalog for what was checked.
 
-export const INTERESTS = [
-  "history", "art", "nature", "food", "coffee",
-  "views", "architecture", "family", "science", "shopping",
-];
+// The catalog lives in app/data/boston_places.json, shared with the website. The page uses only the
+// hand-checked places and plans over each one's usual daily window; the website also applies per-day
+// exceptions (closed Tuesdays...) and adds the imported outdoor places.
+import catalog from "../../app/data/boston_places.json" with { type: "json" };
 
-export const ORIGINS = [
-  { id: "park-street", name: "Park Street (Boston Common)", lat: 42.3564, lng: -71.0624 },
-  { id: "faneuil", name: "Faneuil Hall", lat: 42.3600, lng: -71.0560 },
-  { id: "north-end", name: "Haymarket (North End)", lat: 42.3630, lng: -71.0583 },
-  { id: "south-station", name: "South Station", lat: 42.3523, lng: -71.0553 },
-  { id: "copley", name: "Copley Square", lat: 42.3500, lng: -71.0773 },
-];
-
+export const INTERESTS = catalog.interests;
+export const ORIGINS = catalog.origins;
 // cost = estimated price per person in USD; visit = typical minutes on site.
-export const PLACES = [
-  { id: "boston-common", name: "Boston Common", area: "Downtown", lat: 42.3551, lng: -71.0657, tags: ["nature", "history"], open: "06:00", close: "23:00", visit: 35, cost: 0, icon: true, blurb: "The oldest public park in the US and the start of the Freedom Trail." },
-  { id: "public-garden", name: "Public Garden", area: "Back Bay", lat: 42.3541, lng: -71.0703, tags: ["nature", "views"], open: "06:00", close: "23:00", visit: 35, cost: 0, icon: true, blurb: "Victorian garden with a lagoon, weeping willows and the seasonal Swan Boats." },
-  { id: "state-house", name: "Massachusetts State House", area: "Beacon Hill", lat: 42.3588, lng: -71.0638, tags: ["history", "architecture"], open: "10:00", close: "15:30", visit: 30, cost: 0, icon: true, blurb: "Gold-domed seat of state government, with free guided tours on weekdays." },
-  { id: "granary", name: "Granary Burying Ground", area: "Downtown", lat: 42.3574, lng: -71.0616, tags: ["history"], open: "09:00", close: "16:30", visit: 20, cost: 0, blurb: "Burying ground where Samuel Adams, John Hancock and Paul Revere rest." },
-  { id: "kings-chapel", name: "King's Chapel", area: "Downtown", lat: 42.3581, lng: -71.0601, tags: ["history", "architecture"], open: "10:00", close: "16:30", visit: 25, cost: 0, blurb: "1754 granite chapel beside the city's oldest burying ground." },
-  { id: "old-south", name: "Old South Meeting House", area: "Downtown", lat: 42.3570, lng: -71.0587, tags: ["history"], open: "10:00", close: "17:00", visit: 35, cost: 15, blurb: "Meeting house where the debate that led to the Boston Tea Party took place." },
-  { id: "old-state-house", name: "Old State House", area: "Downtown", lat: 42.3587, lng: -71.0575, tags: ["history", "architecture"], open: "10:00", close: "17:00", visit: 45, cost: 15, blurb: "Boston's oldest public building, with the Boston Massacre site outside." },
-  { id: "faneuil-hall", name: "Faneuil Hall and Quincy Market", area: "Downtown", lat: 42.3599, lng: -71.0555, tags: ["food", "history", "shopping"], open: "10:00", close: "21:00", visit: 45, cost: 15, icon: true, blurb: "Historic market hall with Quincy Market's food stalls right behind it." },
-  { id: "paul-revere", name: "Paul Revere House", area: "North End", lat: 42.3637, lng: -71.0537, tags: ["history"], open: "10:00", close: "17:00", visit: 30, cost: 6, icon: true, blurb: "Paul Revere's 17th-century home, the oldest house in downtown Boston." },
-  { id: "old-north", name: "Old North Church", area: "North End", lat: 42.3663, lng: -71.0544, tags: ["history", "architecture"], open: "10:00", close: "17:00", visit: 30, cost: 10, icon: true, blurb: "The steeple where two lanterns signaled the British were coming by sea." },
-  { id: "copps-hill", name: "Copp's Hill Burying Ground", area: "North End", lat: 42.3672, lng: -71.0561, tags: ["history", "views"], open: "09:00", close: "17:00", visit: 15, cost: 0, blurb: "Hilltop burying ground looking across the harbor to Charlestown." },
-  { id: "uss-constitution", name: "USS Constitution", area: "Charlestown", lat: 42.3724, lng: -71.0566, tags: ["history", "family"], open: "10:00", close: "16:00", visit: 45, cost: 0, icon: true, blurb: "The oldest commissioned warship afloat, docked at the Charlestown Navy Yard." },
-  { id: "bunker-hill", name: "Bunker Hill Monument", area: "Charlestown", lat: 42.3763, lng: -71.0608, tags: ["history", "views"], open: "10:00", close: "17:00", visit: 40, cost: 0, icon: true, blurb: "A 221-foot granite obelisk; climb 294 steps for a view over the city." },
-  { id: "hanover-street", name: "Hanover Street bakeries", area: "North End", lat: 42.3634, lng: -71.0544, tags: ["food", "coffee"], open: "08:00", close: "22:00", visit: 40, cost: 12, blurb: "The North End's main street for cannoli, espresso and Italian bakeries." },
-  { id: "greenway", name: "Rose Kennedy Greenway", area: "Waterfront", lat: 42.3593, lng: -71.0530, tags: ["nature", "art", "family"], open: "07:00", close: "23:00", visit: 30, cost: 0, blurb: "Mile-and-a-half park with fountains, rotating public art and a carousel." },
-  { id: "aquarium", name: "New England Aquarium", area: "Waterfront", lat: 42.3591, lng: -71.0498, tags: ["family", "science", "nature"], open: "09:00", close: "17:00", visit: 90, cost: 38, icon: true, blurb: "Giant ocean tank, penguins and sea turtles on Central Wharf." },
-  { id: "columbus-park", name: "Christopher Columbus Waterfront Park", area: "Waterfront", lat: 42.3613, lng: -71.0508, tags: ["nature", "views"], open: "06:00", close: "23:00", visit: 25, cost: 0, blurb: "Harborside park with a rose garden and a long wisteria trellis." },
-  { id: "tea-party", name: "Boston Tea Party Ships and Museum", area: "Fort Point", lat: 42.3522, lng: -71.0512, tags: ["history", "family"], open: "10:00", close: "17:00", visit: 70, cost: 35, icon: true, blurb: "Replica ships and a museum where you throw tea into the harbor yourself." },
-  { id: "childrens-museum", name: "Boston Children's Museum", area: "Fort Point", lat: 42.3518, lng: -71.0497, tags: ["family", "science"], open: "09:00", close: "17:00", visit: 90, cost: 22, blurb: "Hands-on museum on Fort Point Channel, best for kids under ten." },
-  { id: "ica", name: "Institute of Contemporary Art", area: "Seaport", lat: 42.3527, lng: -71.0429, tags: ["art", "views"], open: "10:00", close: "17:00", visit: 75, cost: 20, blurb: "Contemporary art in a glass building cantilevered over the harbor." },
-  { id: "fan-pier", name: "Seaport Harborwalk", area: "Seaport", lat: 42.3538, lng: -71.0450, tags: ["views", "nature"], open: "06:00", close: "23:00", visit: 25, cost: 0, blurb: "Open harbor views from Fan Pier, with planes landing across the water." },
-  { id: "chinatown", name: "Chinatown gate and dim sum", area: "Chinatown", lat: 42.3511, lng: -71.0600, tags: ["food"], open: "10:00", close: "22:00", visit: 60, cost: 20, blurb: "The paifang gate and blocks of dim sum, bakeries and noodle shops." },
-  { id: "acorn-street", name: "Acorn Street", area: "Beacon Hill", lat: 42.3577, lng: -71.0683, tags: ["architecture", "views", "history"], open: "07:00", close: "21:00", visit: 25, cost: 0, icon: true, blurb: "Narrow cobblestone lane of rowhouses, among the most photographed in the US." },
-  { id: "charles-street", name: "Charles Street cafés", area: "Beacon Hill", lat: 42.3575, lng: -71.0705, tags: ["coffee", "shopping", "food"], open: "08:00", close: "20:00", visit: 40, cost: 10, blurb: "Beacon Hill's gaslit main street of antique shops and small cafés." },
-  { id: "esplanade", name: "Charles River Esplanade", area: "Back Bay", lat: 42.3570, lng: -71.0745, tags: ["nature", "views"], open: "06:00", close: "22:00", visit: 40, cost: 0, blurb: "Riverside path along the Charles with sailboats and the Hatch Shell." },
-  { id: "museum-of-science", name: "Museum of Science", area: "West End", lat: 42.3676, lng: -71.0710, tags: ["science", "family"], open: "09:00", close: "17:00", visit: 120, cost: 32, blurb: "Hands-on science museum on the Charles River Dam, with a planetarium." },
-  { id: "bpl", name: "Boston Public Library", area: "Back Bay", lat: 42.3493, lng: -71.0781, tags: ["architecture", "art", "history"], open: "09:00", close: "17:00", visit: 40, cost: 0, icon: true, blurb: "The McKim Building's courtyard, murals and grand Bates Hall reading room." },
-  { id: "trinity-church", name: "Trinity Church", area: "Back Bay", lat: 42.3499, lng: -71.0752, tags: ["architecture", "art"], open: "10:00", close: "16:30", visit: 30, cost: 10, blurb: "Romanesque landmark on Copley Square, reflected in the Hancock tower." },
-  { id: "newbury-street", name: "Newbury Street", area: "Back Bay", lat: 42.3506, lng: -71.0795, tags: ["shopping", "coffee"], open: "10:00", close: "20:00", visit: 60, cost: 15, blurb: "Eight blocks of brownstone boutiques, galleries and cafés." },
-  { id: "view-boston", name: "View Boston observation deck", area: "Back Bay", lat: 42.3471, lng: -71.0825, tags: ["views", "family"], open: "10:00", close: "21:00", visit: 60, cost: 35, blurb: "360-degree views from the top of the Prudential Tower." },
-  { id: "mfa", name: "Museum of Fine Arts", area: "Fenway", lat: 42.3394, lng: -71.0940, tags: ["art"], open: "10:00", close: "17:00", visit: 120, cost: 27, icon: true, blurb: "Nearly 500,000 works, from Egyptian antiquities to American paintings." },
-  { id: "gardner", name: "Isabella Stewart Gardner Museum", area: "Fenway", lat: 42.3382, lng: -71.0990, tags: ["art", "architecture"], open: "11:00", close: "17:00", visit: 75, cost: 22, icon: true, blurb: "A Venetian-style palazzo of art built around a flowering courtyard." },
-  { id: "fens", name: "Back Bay Fens rose garden", area: "Fenway", lat: 42.3423, lng: -71.0950, tags: ["nature"], open: "07:00", close: "20:00", visit: 30, cost: 0, blurb: "Olmsted-designed parkland with the Kelleher Rose Garden." },
-  { id: "fenway-park", name: "Fenway Park tour", area: "Fenway", lat: 42.3467, lng: -71.0972, tags: ["family", "history"], open: "10:00", close: "17:00", visit: 60, cost: 25, icon: true, blurb: "Home of the Red Sox since 1912, with ballpark tours most days." },
-  { id: "south-end", name: "South End brownstones", area: "South End", lat: 42.3427, lng: -71.0716, tags: ["architecture", "coffee", "food"], open: "08:00", close: "20:00", visit: 40, cost: 8, blurb: "Victorian squares, neighborhood cafés and the SoWa art district nearby." },
-  { id: "public-market", name: "Boston Public Market", area: "Downtown", lat: 42.3618, lng: -71.0576, tags: ["food", "shopping"], open: "08:00", close: "19:00", visit: 40, cost: 15, blurb: "Indoor market of New England food vendors next to Haymarket." },
-  { id: "maah", name: "Museum of African American History", area: "Beacon Hill", lat: 42.3597, lng: -71.0653, tags: ["history", "architecture"], open: "10:00", close: "16:00", visit: 50, cost: 10, blurb: "Exhibits in the 1806 African Meeting House on Beacon Hill." },
-  { id: "comm-ave-mall", name: "Commonwealth Avenue Mall", area: "Back Bay", lat: 42.3518, lng: -71.0790, tags: ["nature", "architecture"], open: "06:00", close: "23:00", visit: 25, cost: 0, blurb: "Tree-lined promenade through Back Bay, dotted with statues." },
-];
+export const PLACES = catalog.places.filter((p) => !p.overture_id).map((p) => ({
+  id: p.id, name: p.name, area: p.area, lat: p.lat, lng: p.lng, tags: p.tags,
+  open: p.open, close: p.close, visit: p.visit_minutes, cost: p.cost_per_person, blurb: p.description,
+}));
 
 export const PLACE_BY_ID = Object.fromEntries(PLACES.map((p) => [p.id, p]));
 export const ORIGIN_BY_ID = Object.fromEntries(ORIGINS.map((o) => [o.id, o]));

@@ -1,0 +1,30 @@
+name: Acceptance
+# Run by hand against a deployed site: Actions -> Acceptance -> Run workflow.
+# To test a live-model site that has signup closed, add repository secrets ACCEPT_USER and
+# ACCEPT_PASSWORD (a staff account).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site address, e.g. https://treasure-travel.onrender.com
+        required: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    env:
+      ACCEPT_USER: ${{ secrets.ACCEPT_USER }}
+      ACCEPT_PASSWORD: ${{ secrets.ACCEPT_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          URL: ${{ inputs.url }}
+        run: |
+          if [ -n "$ACCEPT_USER" ]; then
+            python app/scripts/acceptance.py "$URL" --account "$ACCEPT_USER" --password "$ACCEPT_PASSWORD"
+          else
+            python app/scripts/acceptance.py "$URL"
+          fi

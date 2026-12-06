@@ -5,11 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treasure Travel: plan a walkable day in Boston</title>
 <meta name="description" content="Tell the planner what you like. It picks Boston stops, checks walking time, opening hours and budget, and draws your route.">
-<script>
-  // Set apiBase to your deployed agent URL, e.g. "https://treasure-travel-agent.<you>.workers.dev".
-  // Leave it empty to run the page with the rule-based planner only.
-  window.TT_CONFIG = { apiBase: "/*API_BASE*/" };
-</script>
 <style>/*LEAFLET_CSS*/</style>
 <style>/*FONTS_CSS*/</style>
 <style>/*APP_CSS*/</style>
@@ -36,7 +31,7 @@
       <label for="ask-input" class="sr-only">What kind of day do you want?</label>
       <textarea id="ask-input" rows="2" maxlength="600" placeholder="Two of us, history and good coffee, under $40, back by 4 pm"></textarea>
       <div class="ask-row">
-        <p id="engine-note" class="engine-note"></p>
+        <p class="engine-note">A rule-based planner answers, so this page works offline. The AI planner is in the full app.</p>
         <button type="submit" id="ask-btn" class="btn-primary">Plan my day</button>
       </div>
     </form>
@@ -65,16 +60,10 @@
   <section class="route-area" aria-labelledby="route-title">
     <div class="route-head">
       <h2 id="route-title">Your route</h2>
-      <span id="engine-badge" class="engine-badge"></span>
     </div>
     <dl id="totals" class="totals"></dl>
     <ol id="trail" class="trail" aria-live="polite"></ol>
     <ul id="checks" class="checks" aria-label="Plan checks"></ul>
-    <details id="trace" class="trace" hidden>
-      <summary id="trace-summary">How the agent built this plan</summary>
-      <ol id="trace-list"></ol>
-      <p id="trace-meta" class="trace-meta"></p>
-    </details>
   </section>
 </main>
 

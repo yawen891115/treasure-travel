@@ -7,38 +7,27 @@ __pycache__/
 venv/
 .pytest_cache/
 .ruff_cache/
-# data and generated files (too big for Git, or not ours to publish)
-data/raw/*
-data/processed/*
-data/cache/*
-artifacts/*
-web_data/
-web/staticfiles/
-results/agent_runs_*.jsonl
-results/practice/
-survey/responses.csv
-survey/requests_from_survey.jsonl
-# keep the empty folders
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/cache/.gitkeep
-!artifacts/.gitkeep
+# local state
+var/
+app/staticfiles/
+*.sqlite3
+*.log
+# research data and generated files (too big for Git, or not ours to publish)
+training/data/*
+training/artifacts/*
+training/audit/
+training/results/agent_runs_*.jsonl
+training/results/practice/
+training/survey/responses.csv
+training/survey/requests_from_survey.jsonl
+training/survey/survey_summary.md
+!training/data/.gitkeep
+!training/artifacts/.gitkeep
+# Node
+demo/node_modules/
 # OS / editor
 .DS_Store
 .idea/
 .vscode/
 *.pem
-
-# outputs of the practice run on sample survey rows
-survey/survey_summary.md
-
-# local research outputs and audit evidence
-audit/
-data/boston_prepared/
-*.sqlite3
-*.log
-mobile/node_modules/
-mobile/.expo/
-mobile/dist-ios/
-LIVE_UPGRADE_CHANGES.patch
-AUDIT_CHANGES.patch
+demo/index.html

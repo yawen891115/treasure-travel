@@ -1,9 +1,11 @@
 [tool.ruff]
 line-length = 100
-extend-exclude = ["web/planner/migrations"]
+extend-exclude = ["app/planner/migrations", "demo/node_modules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["app/tests", "training/tests"]
+pythonpath = ["app", "training", "app/tests"]  # training tests reuse the app test stubs
+DJANGO_SETTINGS_MODULE = "travel_site.settings"

@@ -1,0 +1,29 @@
+{% extends "planner/page.html" %}
+{% block title %}Privacy{% endblock %}
+{% block content %}
+<h1>Privacy</h1>
+<p class="muted">Last updated 2026-12-05. {{ operator }} runs Treasure Travel.{% if contact_email %} Questions or requests: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.{% endif %}</p>
+
+<h2>What we store</h2>
+<ul>
+  {% if signup_enabled %}<li>Your account: email address and a salted hash of your password (never the password itself).</li>{% endif %}
+  <li>Each trip request you send and the plan we return, and the thumbs up/down you give to places. They are linked to your account if you are signed in, otherwise to an anonymous session.</li>
+  <li>Daily counters: how many plans each account made and how much model usage they cost.</li>
+  <li>Two cookies: a session cookie (keeps you signed in and remembers the current conversation) and a security cookie (CSRF). No advertising or analytics cookies, and no third-party trackers.</li>
+</ul>
+
+<h2>Who else sees it</h2>
+<ul>
+  {% if live_model %}<li>The text of your request and the recent conversation are sent to Anthropic's Claude API to write the plan.</li>{% else %}<li>Plans are made by software on our own server; your requests are not sent to an AI provider.</li>{% endif %}
+  {% if live_maps %}<li>Coordinates and place identifiers of the stops are sent to Google Maps to get opening hours and travel times.</li>{% endif %}
+  <li>Our hosting and database providers store the data for us. We do not sell it or use it for advertising.</li>
+</ul>
+
+<h2>How long we keep it</h2>
+<p>Trip requests, plans and ratings are deleted automatically after {{ retention_days }} days. Daily counters are kept for 90 days. Account details are kept until you delete your account.</p>
+
+<h2>Your choices</h2>
+<p>{% if signup_enabled %}Signed-in members can delete their account on the planner page; that removes the account and everything linked to it. {% endif %}{% if contact_email %}To see, correct or remove other data, email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.{% endif %} Treasure Travel is not meant for children under 13.</p>
+
+<p class="muted">We will change this page and its date if our practices change.</p>
+{% endblock %}
