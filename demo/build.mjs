@@ -28,7 +28,12 @@ const stripImports = (code) => code.replace(/^import\s[\s\S]*?from\s+["'][^"']+[
 const stripExports = (code) => code.replace(/^export\s+(?=(?:const|let|function|class|async)\b)/gm, "");
 const safeScript = (code) => code.replace(/<\/script/gi, "<\\/script");
 
-const catalogJson = read(join(here, "..", "app", "data", "boston_places.json"));
+const wholeCatalog = JSON.parse(read(join(here, "..", "app", "data", "boston_places.json")));
+// The page ships only the hand-checked places; the website adds the imported outdoor ones.
+const catalogJson = JSON.stringify({
+  ...wholeCatalog,
+  places: wholeCatalog.places.filter((p) => !p.overture_id),
+});
 const coreJs = src("core.js").replace(/^import catalog .*$/m, () => `const catalog = ${catalogJson.trim()};`);
 
 const appJs = [

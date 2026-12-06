@@ -545,7 +545,7 @@
   },
   {
    "id": "charles-street",
-   "name": "Charles Street cafés",
+   "name": "Charles Street caf\u00e9s",
    "area": "Beacon Hill",
    "lat": 42.3575,
    "lng": -71.0705,
@@ -558,7 +558,7 @@
    "close": "20:00",
    "visit_minutes": 40,
    "cost_per_person": 10,
-   "description": "Beacon Hill's gaslit main street of antique shops and small cafés.",
+   "description": "Beacon Hill's gaslit main street of antique shops and small caf\u00e9s.",
    "verified": []
   },
   {
@@ -670,7 +670,7 @@
    "close": "20:00",
    "visit_minutes": 60,
    "cost_per_person": 15,
-   "description": "Eight blocks of brownstone boutiques, galleries and cafés.",
+   "description": "Eight blocks of brownstone boutiques, galleries and caf\u00e9s.",
    "verified": []
   },
   {
@@ -805,7 +805,7 @@
    "close": "20:00",
    "visit_minutes": 40,
    "cost_per_person": 8,
-   "description": "Victorian squares, neighborhood cafés and the SoWa art district nearby.",
+   "description": "Victorian squares, neighborhood caf\u00e9s and the SoWa art district nearby.",
    "verified": []
   },
   {
@@ -879,6 +879,3463 @@
    "cost_per_person": 0,
    "description": "Tree-lined promenade through Back Bay, dotted with statues.",
    "verified": []
+  },
+  {
+   "id": "ov-8f46f363-457",
+   "name": "Charles Park",
+   "area": "Cambridge",
+   "lat": 42.36452,
+   "lng": -71.07677,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "8f46f363-4574-488d-8de2-2d93212b572e",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b8436e12-094",
+   "name": "Lincoln Park",
+   "area": "Somerville",
+   "lat": 42.37819,
+   "lng": -71.0999,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "b8436e12-0942-43dd-8b70-c8e95baf6613",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-06ecab4e-919",
+   "name": "Griggs Park",
+   "area": "Brookline",
+   "lat": 42.3388,
+   "lng": -71.12668,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "06ecab4e-9195-469a-b0bd-d7bf118b0368",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-00b1ed92-7b8",
+   "name": "Brighton Common",
+   "area": "Boston",
+   "lat": 42.34789,
+   "lng": -71.1538,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "00b1ed92-7b8d-4472-83fb-5db962f1723c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a495dcb8-a24",
+   "name": "Arsenal Park",
+   "area": "Watertown",
+   "lat": 42.36119,
+   "lng": -71.15782,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Watertown.",
+   "verified": [],
+   "overture_id": "a495dcb8-a247-4f4a-b326-10e7f725d876",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-cffc920c-fd7",
+   "name": "James Hayes Park",
+   "area": "Boston",
+   "lat": 42.34373,
+   "lng": -71.07556,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "cffc920c-fd78-4e44-8ec3-a9fdfbdeca5a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-1f8cabcf-9cf",
+   "name": "Conway Park",
+   "area": "Somerville",
+   "lat": 42.38336,
+   "lng": -71.10744,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "1f8cabcf-9cfe-46fc-b891-7a36f4b37eb8",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-9839fdf9-a73",
+   "name": "Bremen Street Community Park",
+   "area": "Boston",
+   "lat": 42.37516,
+   "lng": -71.031,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "9839fdf9-a733-4171-8f02-f955f6bca014",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-452366a0-b48",
+   "name": "Mozart Park",
+   "area": "Boston",
+   "lat": 42.32235,
+   "lng": -71.10458,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "452366a0-b486-42e2-9fdb-09c22d769f8a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b0220b58-cee",
+   "name": "South Boston Maritime Park",
+   "area": "Boston",
+   "lat": 42.34867,
+   "lng": -71.03951,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "b0220b58-ceeb-43c3-9739-4573beb3a456",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e489db87-07b",
+   "name": "Glen Park",
+   "area": "Somerville",
+   "lat": 42.38264,
+   "lng": -71.08699,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "e489db87-07b6-4414-96a8-f84932baea7e",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d7fe62bb-c9a",
+   "name": "Shubow Park",
+   "area": "Boston",
+   "lat": 42.34056,
+   "lng": -71.15213,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d7fe62bb-c9af-4d2c-8877-022abc24eb70",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4d4a5bfe-ab7",
+   "name": "Chestnut Hill Reservation",
+   "area": "Boston",
+   "lat": 42.33601,
+   "lng": -71.15409,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "4d4a5bfe-ab73-47a9-9a49-1ef9e2844b49",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-34778ebd-51b",
+   "name": "Fisher Hill Reservoir Park",
+   "area": "Brookline",
+   "lat": 42.32918,
+   "lng": -71.143,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "34778ebd-51bc-40c5-a915-2092824dd561",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b87798e0-fea",
+   "name": "Coolidge Park",
+   "area": "Brookline",
+   "lat": 42.34619,
+   "lng": -71.13125,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "b87798e0-feaa-4805-8564-baed94e90ece",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-6dad727c-5fd",
+   "name": "Riverside Press Park",
+   "area": "Cambridge",
+   "lat": 42.3622,
+   "lng": -71.11529,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "6dad727c-5fdf-405b-9ba0-9179e31aff69",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-94747bb3-05e",
+   "name": "Old Morse Park",
+   "area": "Cambridge",
+   "lat": 42.35804,
+   "lng": -71.1078,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "94747bb3-05e8-4430-9b28-b21c118ef3e1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ea35bd88-c4c",
+   "name": "Clement Morgan Park",
+   "area": "Cambridge",
+   "lat": 42.36498,
+   "lng": -71.09872,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "ea35bd88-c4c7-44c7-a060-1b59080515ce",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-553b7a56-d0d",
+   "name": "Allerton Overlook",
+   "area": "Brookline",
+   "lat": 42.32864,
+   "lng": -71.11572,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "553b7a56-d0d1-4522-ab84-47dad86d894c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-691efef5-40f",
+   "name": "Charles River Reservation",
+   "area": "Boston",
+   "lat": 42.3668,
+   "lng": -71.13436,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 45,
+   "cost_per_person": 0,
+   "description": "Nature reserve in Boston.",
+   "verified": [],
+   "overture_id": "691efef5-40f3-42ca-a66f-0ae96fe53608",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-83043277-3b3",
+   "name": "Winthrop Park",
+   "area": "Cambridge",
+   "lat": 42.3724,
+   "lng": -71.1205,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "83043277-3b39-4bce-b447-819eb1a44b6b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-897217a1-d87",
+   "name": "Joan Lorentz Park",
+   "area": "Cambridge",
+   "lat": 42.37343,
+   "lng": -71.1107,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "897217a1-d875-4bfb-b116-bda44362a97f",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-fcf1ddeb-d4e",
+   "name": "Perry Park",
+   "area": "Somerville",
+   "lat": 42.37951,
+   "lng": -71.10345,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "fcf1ddeb-d4ed-49db-94ac-aba273e530ec",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4d18b243-79d",
+   "name": "Sennott Park",
+   "area": "Cambridge",
+   "lat": 42.3685,
+   "lng": -71.10022,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "4d18b243-79d2-44a6-99c9-84f614e744e8",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7d3913c7-82c",
+   "name": "Jeep Jones Park",
+   "area": "Boston",
+   "lat": 42.33014,
+   "lng": -71.09179,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "7d3913c7-82c8-473d-a29b-691aaace64d2",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ffff7371-4d3",
+   "name": "CITGO Sign",
+   "area": "Boston",
+   "lat": 42.34924,
+   "lng": -71.09627,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "ffff7371-4d3f-42c3-abd7-44058e19365a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-43714cc5-0ef",
+   "name": "Leif Erickson Statue",
+   "area": "Boston",
+   "lat": 42.34906,
+   "lng": -71.09128,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "43714cc5-0efa-48ef-9f2e-0af0a24359e4",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4b41cfb7-5c6",
+   "name": "Symphony Community Park",
+   "area": "Boston",
+   "lat": 42.34506,
+   "lng": -71.0877,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "4b41cfb7-5c68-4038-8ce5-9fef6f5bc8f9",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-26cc0881-6b3",
+   "name": "Malcolm X Park",
+   "area": "Boston",
+   "lat": 42.32321,
+   "lng": -71.08958,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "26cc0881-6b30-451f-b4bc-533a587650eb",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-106aaf78-b79",
+   "name": "Titus Sparrow Park",
+   "area": "Boston",
+   "lat": 42.34353,
+   "lng": -71.07972,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "106aaf78-b791-4854-80ea-e1967c1ce6f1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ef776cae-a62",
+   "name": "Rutland Square",
+   "area": "Boston",
+   "lat": 42.34136,
+   "lng": -71.07753,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "ef776cae-a62a-42d3-a0c3-07f5dacd68be",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-25e37549-fed",
+   "name": "Blackstone Square",
+   "area": "Boston",
+   "lat": 42.33962,
+   "lng": -71.07349,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Boston.",
+   "verified": [],
+   "overture_id": "25e37549-fed8-4030-a263-b8269619062b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7beb41be-b21",
+   "name": "Statler Park",
+   "area": "Boston",
+   "lat": 42.35066,
+   "lng": -71.06899,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "7beb41be-b210-47b4-b58a-d06f6b8f8679",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-1535e1e4-0f6",
+   "name": "Dudley Town Common",
+   "area": "Boston",
+   "lat": 42.3265,
+   "lng": -71.07554,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "1535e1e4-0f63-4d27-b58d-0e09055f5d9e",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-3a1daacc-f48",
+   "name": "Elliot Norton Park",
+   "area": "Boston",
+   "lat": 42.3491,
+   "lng": -71.06591,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "3a1daacc-f48b-4535-8b83-b6603e7316ed",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-904bfc5e-ad8",
+   "name": "Dorchester Heights Veterans Memorial",
+   "area": "Boston",
+   "lat": 42.33296,
+   "lng": -71.04651,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "904bfc5e-ad87-4350-8773-a0f730be0d72",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-dc60ecdf-aae",
+   "name": "Flaherty Park",
+   "area": "Boston",
+   "lat": 42.3418,
+   "lng": -71.05305,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "dc60ecdf-aaef-4c63-b9ce-149f4a7d0df3",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-6264960b-fd2",
+   "name": "Eastport Park",
+   "area": "Boston",
+   "lat": 42.34873,
+   "lng": -71.04028,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "6264960b-fd25-4388-973b-c52e5585f7a7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-65d8a1c4-81f",
+   "name": "Kresge Oval",
+   "area": "Cambridge",
+   "lat": 42.35831,
+   "lng": -71.09453,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "65d8a1c4-81f2-42b6-af86-a4915666d698",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-95188404-a70",
+   "name": "Silva Park",
+   "area": "Cambridge",
+   "lat": 42.37075,
+   "lng": -71.0815,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "95188404-a70e-4f8b-a212-0e003449585b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-df3721e7-33a",
+   "name": "Timothy J. Toomey, Jr. Park",
+   "area": "Cambridge",
+   "lat": 42.36647,
+   "lng": -71.08115,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "df3721e7-33a8-4ee7-a528-4453440c9746",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-9507c25b-ba2",
+   "name": "Cambridge Crossing Event Lawn",
+   "area": "Cambridge",
+   "lat": 42.37288,
+   "lng": -71.07674,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "9507c25b-ba2a-40b5-ba4f-bf21a8dceac8",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4682c294-7b2",
+   "name": "Portal Park",
+   "area": "Boston",
+   "lat": 42.36621,
+   "lng": -71.06032,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "4682c294-7b24-4bb0-ad2c-6043bb5eac8e",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7ba72488-1a9",
+   "name": "Bobby Orr Statue",
+   "area": "Boston",
+   "lat": 42.36614,
+   "lng": -71.06031,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "7ba72488-1a9d-4d75-8851-09d60fd412dd",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a73f2bf0-32f",
+   "name": "LoPresti Park",
+   "area": "Boston",
+   "lat": 42.37017,
+   "lng": -71.04361,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "a73f2bf0-32f2-4299-937b-fe261df0ab0b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-970832ea-a68",
+   "name": "Hood Park",
+   "area": "Boston",
+   "lat": 42.38095,
+   "lng": -71.07247,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "970832ea-a689-4d5f-adb2-716f93ec4ea8",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-8c080740-2cc",
+   "name": "BU Beach",
+   "area": "Boston",
+   "lat": 42.35115,
+   "lng": -71.10609,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "8c080740-2ccb-4de0-9931-9ac8c63380c2",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-85fe2711-746",
+   "name": "Park Square",
+   "area": "Boston",
+   "lat": 42.35093,
+   "lng": -71.07152,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "85fe2711-746b-46b1-a0f0-b014d04f54f5",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f8869842-aca",
+   "name": "A Street Park",
+   "area": "Boston",
+   "lat": 42.34382,
+   "lng": -71.05305,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f8869842-acae-4a61-8422-cb040eabca42",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-8b2e50a7-2e1",
+   "name": "Paul Revere Park",
+   "area": "Boston",
+   "lat": 42.37034,
+   "lng": -71.06178,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "8b2e50a7-2e14-40b3-bb8f-1cf5253c503b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-407c2685-f95",
+   "name": "Mayor Danehy Park",
+   "area": "Cambridge",
+   "lat": 42.38957,
+   "lng": -71.13836,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "407c2685-f956-456c-842d-8e273e861f23",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d205bd3a-4c1",
+   "name": "Civil War Monument",
+   "area": "Cambridge",
+   "lat": 42.37634,
+   "lng": -71.12039,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Cambridge.",
+   "verified": [],
+   "overture_id": "d205bd3a-4c18-4ec3-a3e8-96c612e057c1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d60805b4-045",
+   "name": "Spaulding Park",
+   "area": "Boston",
+   "lat": 42.37823,
+   "lng": -71.04911,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d60805b4-0455-4032-ad0d-04f216df328a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-2d27f985-f66",
+   "name": "Peters Park",
+   "area": "Boston",
+   "lat": 42.34316,
+   "lng": -71.06732,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "2d27f985-f668-4bee-a5dd-bcdbea6c7f8f",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-1112f680-79c",
+   "name": "Franklin Square",
+   "area": "Boston",
+   "lat": 42.33882,
+   "lng": -71.07254,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Boston.",
+   "verified": [],
+   "overture_id": "1112f680-79cb-45e7-b679-88d29b3124e1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5ea791ac-c4c",
+   "name": "Edgar Allan Poe Square",
+   "area": "Boston",
+   "lat": 42.35223,
+   "lng": -71.06709,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "5ea791ac-c4c7-490e-a5df-7ff3e9f518b4",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a19d5800-455",
+   "name": "Cambridge Common Park",
+   "area": "Cambridge",
+   "lat": 42.37707,
+   "lng": -71.12036,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "a19d5800-4559-43a1-b561-54e785e5779c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b760ef3c-d19",
+   "name": "New England Holocaust Memorial",
+   "area": "Boston",
+   "lat": 42.35538,
+   "lng": -71.05404,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "b760ef3c-d19f-4445-a2b4-af81a0e58cf0",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-15fbdf6c-2c1",
+   "name": "Urban Park Roof Garden",
+   "area": "Cambridge",
+   "lat": 42.36318,
+   "lng": -71.0867,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "15fbdf6c-2c14-4fb3-9dca-a6e28d143d1d",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ec1b7ce6-3f7",
+   "name": "Piers Park",
+   "area": "Boston",
+   "lat": 42.3649,
+   "lng": -71.0367,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "ec1b7ce6-3f76-4b20-a5a2-e17ed51f2134",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-3e285987-2c2",
+   "name": "401 Park",
+   "area": "Boston",
+   "lat": 42.34423,
+   "lng": -71.10271,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Boston.",
+   "verified": [],
+   "overture_id": "3e285987-2c2d-40a6-81c5-7979b82578e7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5e8222fb-f49",
+   "name": "Lafayette Square",
+   "area": "Cambridge",
+   "lat": 42.36303,
+   "lng": -71.10008,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Cambridge.",
+   "verified": [],
+   "overture_id": "5e8222fb-f49f-4795-a24b-cb25dbbbcdd9",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b2ab4dbf-fd3",
+   "name": "Raymond Park",
+   "area": "Cambridge",
+   "lat": 42.38657,
+   "lng": -71.12787,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "b2ab4dbf-fd3f-4490-9c5c-6ecb8cbcfb5b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d4c1ca54-108",
+   "name": "Chestnut Hill Reservoir Garden",
+   "area": "Boston",
+   "lat": 42.3351,
+   "lng": -71.1585,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d4c1ca54-108b-4c1c-a0d0-817516ad6324",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5c84bc7b-274",
+   "name": "Mark Sandman Square",
+   "area": "Cambridge",
+   "lat": 42.36386,
+   "lng": -71.10144,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Cambridge.",
+   "verified": [],
+   "overture_id": "5c84bc7b-274c-4f95-9f4d-671eadb4e6f1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-51177e7b-71f",
+   "name": "Danehy Park",
+   "area": "Cambridge",
+   "lat": 42.389,
+   "lng": -71.13306,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "51177e7b-71f0-4a34-86ee-0ccd45bb8889",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7de4725d-33a",
+   "name": "Riverbend Park",
+   "area": "Cambridge",
+   "lat": 42.36919,
+   "lng": -71.11799,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "7de4725d-33a5-44d0-af61-4be600b0b2f1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-dc50d715-740",
+   "name": "Charles River Greenway",
+   "area": "Boston",
+   "lat": 42.35392,
+   "lng": -71.0846,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "dc50d715-7403-411c-ac86-f3340f7cdeb7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-943aa3db-1c1",
+   "name": "Boston Women's Memorial",
+   "area": "Boston",
+   "lat": 42.35044,
+   "lng": -71.08332,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "943aa3db-1c1c-485e-8834-24e7a874fabd",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f1912efe-e01",
+   "name": "Dewey Square",
+   "area": "Boston",
+   "lat": 42.35298,
+   "lng": -71.05553,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f1912efe-e017-413a-9f8d-744678fb378c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4b208485-ee2",
+   "name": "Boston Fish Pier",
+   "area": "Boston",
+   "lat": 42.34943,
+   "lng": -71.03918,
+   "tags": [
+    "views"
+   ],
+   "visit_minutes": 20,
+   "cost_per_person": 0,
+   "description": "Pier in Boston.",
+   "verified": [],
+   "overture_id": "4b208485-ee29-4c2d-96b0-f36018e09ddf",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-cf91a2ed-b70",
+   "name": "Prospect Hill Park",
+   "area": "Somerville",
+   "lat": 42.38173,
+   "lng": -71.09364,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "cf91a2ed-b709-473c-bed2-81465c5f313c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-52017e93-af8",
+   "name": "Park Street Station",
+   "area": "Boston",
+   "lat": 42.36079,
+   "lng": -71.06956,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "52017e93-af80-4e21-9aa8-06232e96e749",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-aba514cc-9d4",
+   "name": "Charlestown Naval Shipyard Park",
+   "area": "Boston",
+   "lat": 42.37428,
+   "lng": -71.05335,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "aba514cc-9d4d-41b0-80f3-6e1596677f4a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-39a6cc54-c62",
+   "name": "Chelsea Waterfront Area",
+   "area": "Chelsea",
+   "lat": 42.38769,
+   "lng": -71.04341,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Chelsea.",
+   "verified": [],
+   "overture_id": "39a6cc54-c627-4a82-bcde-5e35b7d22755",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c537e63a-2f1",
+   "name": "L Street Beach",
+   "area": "Boston",
+   "lat": 42.32899,
+   "lng": -71.03531,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Beach in Boston.",
+   "verified": [],
+   "overture_id": "c537e63a-2f15-4b69-a2dd-21a77ca331f5",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c86df77c-b1f",
+   "name": "M Street Beach",
+   "area": "Boston",
+   "lat": 42.33006,
+   "lng": -71.03139,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Beach in Boston.",
+   "verified": [],
+   "overture_id": "c86df77c-b1fe-4577-bf1e-23333bd57377",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f14182dd-4ec",
+   "name": "Riverway",
+   "area": "Brookline",
+   "lat": 42.33692,
+   "lng": -71.11172,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "f14182dd-4ecd-472c-9594-1a7a151b8f82",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b05a69f8-0da",
+   "name": "Symphony Park",
+   "area": "Somerville",
+   "lat": 42.38393,
+   "lng": -71.08264,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "b05a69f8-0da9-4ba2-a8f5-da11cde428bd",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c8c67fd3-964",
+   "name": "John Harvard Statue",
+   "area": "Cambridge",
+   "lat": 42.37446,
+   "lng": -71.11721,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Cambridge.",
+   "verified": [],
+   "overture_id": "c8c67fd3-9649-45d7-a18f-5d902d9e1db5",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e1d7f579-4e7",
+   "name": "Kingsley Park",
+   "area": "Cambridge",
+   "lat": 42.38255,
+   "lng": -71.1467,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "e1d7f579-4e7a-4eae-b3dc-a74692aaa940",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-82b30ac3-782",
+   "name": "Brookline Reservoir Park",
+   "area": "Brookline",
+   "lat": 42.32634,
+   "lng": -71.1357,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "82b30ac3-7829-46f5-8e61-e068f43435e0",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7180324f-5c4",
+   "name": "Harriet Tubman Square",
+   "area": "Boston",
+   "lat": 42.34349,
+   "lng": -71.07798,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "7180324f-5c48-490f-abd4-cdbc53ecfbb7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ea6a9462-4a2",
+   "name": "Harvard Science Center Plaza",
+   "area": "Cambridge",
+   "lat": 42.37599,
+   "lng": -71.11662,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Cambridge.",
+   "verified": [],
+   "overture_id": "ea6a9462-4a29-4265-97fa-983b1cd45472",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-3ff3f8fa-028",
+   "name": "Fort Point Pier",
+   "area": "Boston",
+   "lat": 42.34941,
+   "lng": -71.05202,
+   "tags": [
+    "views"
+   ],
+   "visit_minutes": 20,
+   "cost_per_person": 0,
+   "description": "Pier in Boston.",
+   "verified": [],
+   "overture_id": "3ff3f8fa-0289-4c20-b782-941ab4c9f105",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-11cdb1ef-b58",
+   "name": "Technology Square",
+   "area": "Cambridge",
+   "lat": 42.36336,
+   "lng": -71.09195,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Cambridge.",
+   "verified": [],
+   "overture_id": "11cdb1ef-b589-4d8c-b784-0d08cb8f97a9",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d1feb328-5f5",
+   "name": "South End Library Park (BPL)",
+   "area": "Boston",
+   "lat": 42.34123,
+   "lng": -71.07736,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d1feb328-5f50-4020-8635-0b69355b9179",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f5ef4ff8-623",
+   "name": "Summit Hill Park Brookline Ma",
+   "area": "Brookline",
+   "lat": 42.34269,
+   "lng": -71.13349,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "f5ef4ff8-6233-442c-913e-599942f1f5ff",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b699187d-375",
+   "name": "Bay Village Neighborhood Park",
+   "area": "Boston",
+   "lat": 42.34954,
+   "lng": -71.06676,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "b699187d-3754-4345-8625-e5c9dc2f0445",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-61912dcd-114",
+   "name": "Harvard University Herbaria",
+   "area": "Cambridge",
+   "lat": 42.37893,
+   "lng": -71.11459,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 45,
+   "cost_per_person": 0,
+   "description": "Botanical garden in Cambridge.",
+   "verified": [],
+   "overture_id": "61912dcd-1147-467c-8529-7d7086f6c0df",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-cdb5cd36-188",
+   "name": "Underground at Ink Block",
+   "area": "Boston",
+   "lat": 42.34408,
+   "lng": -71.06174,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "cdb5cd36-1887-49a9-905c-6fdbad5e584a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-fdc17621-8a3",
+   "name": "Larch Road Park",
+   "area": "Cambridge",
+   "lat": 42.37676,
+   "lng": -71.14229,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Cambridge.",
+   "verified": [],
+   "overture_id": "fdc17621-8a3b-41c9-adda-49f1bfc46cd7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-0d7b4a2d-772",
+   "name": "Chapel Brook Falls Ashfield Ma",
+   "area": "Boston",
+   "lat": 42.35678,
+   "lng": -71.05199,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "0d7b4a2d-772f-44d8-a7e0-cb95711b9f50",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e8fb52a4-135",
+   "name": "John Eliot Square",
+   "area": "Boston",
+   "lat": 42.32997,
+   "lng": -71.09085,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Boston.",
+   "verified": [],
+   "overture_id": "e8fb52a4-135f-4534-98ad-542bc77f1966",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-20fffc9e-76d",
+   "name": "the Lawn on D",
+   "area": "Boston",
+   "lat": 42.34406,
+   "lng": -71.04541,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "20fffc9e-76db-435e-938c-15d64eaecd32",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-96af825e-e89",
+   "name": "Boston Harbor Islands Park",
+   "area": "Boston",
+   "lat": 42.35528,
+   "lng": -71.05073,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "96af825e-e89d-4140-877e-fbc72b06cfbb",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e2f55ae5-50e",
+   "name": "Winthrop Square",
+   "area": "Brookline",
+   "lat": 42.34608,
+   "lng": -71.11704,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "e2f55ae5-50e8-4d7a-a6b0-38549aed9c18",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d6e95329-a0a",
+   "name": "East Boston Memorial Park",
+   "area": "Boston",
+   "lat": 42.37181,
+   "lng": -71.03047,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d6e95329-a0af-4436-86ad-3e64db4784b7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-8612c723-f83",
+   "name": "Jill Brown Rhone Park",
+   "area": "Cambridge",
+   "lat": 42.36343,
+   "lng": -71.10001,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "8612c723-f83b-4f39-8c9a-f64232e673e4",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-64e75d53-742",
+   "name": "Kevin W. Fitzgerald Park",
+   "area": "Boston",
+   "lat": 42.33228,
+   "lng": -71.10284,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "64e75d53-7427-4831-8797-8808fc79dd26",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f45e6c7d-96b",
+   "name": "Centennial Common",
+   "area": "Boston",
+   "lat": 42.3371,
+   "lng": -71.0906,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Boston.",
+   "verified": [],
+   "overture_id": "f45e6c7d-96b7-4b87-954c-f4a610bcda6f",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5dc439eb-a27",
+   "name": "Danny Lewin Park",
+   "area": "Cambridge",
+   "lat": 42.36412,
+   "lng": -71.08865,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "5dc439eb-a273-4e3d-a7ba-0e67d8c0683b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c715dd7e-256",
+   "name": "East Boston Greenway",
+   "area": "Boston",
+   "lat": 42.36747,
+   "lng": -71.03937,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "c715dd7e-2569-4675-acc0-94ee8fe84fe2",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5ca8d09a-9b5",
+   "name": "William Miller Memorial Park",
+   "area": "Boston",
+   "lat": 42.34152,
+   "lng": -71.0353,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "5ca8d09a-9b50-471a-8ee4-4eb3594bd1a9",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-0f1ad359-fdf",
+   "name": "Schick Park",
+   "area": "Brookline",
+   "lat": 42.33582,
+   "lng": -71.13356,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "0f1ad359-fdfb-4f20-8674-19eb75e03958",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-8f61cdc9-9be",
+   "name": "Dana Square Park",
+   "area": "Cambridge",
+   "lat": 42.36142,
+   "lng": -71.10777,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "8f61cdc9-9be9-4833-8bf0-1f7dc877ea65",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e590cf76-8a7",
+   "name": "Ramler Park",
+   "area": "Boston",
+   "lat": 42.34257,
+   "lng": -71.10071,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "e590cf76-8a7d-4625-9dc9-aef15226adfc",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a84c72d5-66e",
+   "name": "Nira Rock Urban Wild",
+   "area": "Boston",
+   "lat": 42.32558,
+   "lng": -71.10952,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "a84c72d5-66ee-4590-98ec-cf0d3553de58",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e446a240-941",
+   "name": "Black's nook",
+   "area": "Cambridge",
+   "lat": 42.38896,
+   "lng": -71.15075,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "e446a240-9417-4700-9e76-9916825c645c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f11b3560-122",
+   "name": "Christian A Herter Park",
+   "area": "Boston",
+   "lat": 42.3659,
+   "lng": -71.13548,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f11b3560-122b-43df-a61a-5a363de1db2c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-13614db3-889",
+   "name": "Franklin Street Park",
+   "area": "Cambridge",
+   "lat": 42.36764,
+   "lng": -71.11045,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "13614db3-889d-4fa0-b5e9-94202627356a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-101c30e4-404",
+   "name": "Quincy Street Open Space",
+   "area": "Somerville",
+   "lat": 42.38259,
+   "lng": -71.10097,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "101c30e4-4044-4343-bfad-084fa38fd137",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c24c6857-855",
+   "name": "Carter Park",
+   "area": "Boston",
+   "lat": 42.3388,
+   "lng": -71.08452,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "c24c6857-8552-4de3-b5d3-e9f0984b41ce",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-03654c28-b6b",
+   "name": "Bessie Barnes Park",
+   "area": "Boston",
+   "lat": 42.33598,
+   "lng": -71.08418,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "03654c28-b6b5-4b95-9d8c-09e4ccf3a954",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-152546e4-8a4",
+   "name": "Chester Square",
+   "area": "Boston",
+   "lat": 42.33837,
+   "lng": -71.07904,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "152546e4-8a45-4c62-9d40-74856648a124",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-593b6b04-6cc",
+   "name": "Ramsay Park",
+   "area": "Boston",
+   "lat": 42.33432,
+   "lng": -71.08019,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "593b6b04-6cc2-42fb-ac85-2fd32fd42ecd",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-8396eeb4-e13",
+   "name": "Hiscock Park",
+   "area": "Boston",
+   "lat": 42.34281,
+   "lng": -71.0781,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "8396eeb4-e132-40f6-8fbe-19a00c5fe6b6",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a93202bb-7b8",
+   "name": "Dennis Street Park",
+   "area": "Boston",
+   "lat": 42.32226,
+   "lng": -71.07492,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "a93202bb-7b8b-40e1-9cf8-5f4da3f8faee",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f0a54788-e12",
+   "name": "Joe Moakley Park",
+   "area": "Boston",
+   "lat": 42.32568,
+   "lng": -71.04987,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f0a54788-e12e-4e0f-87cc-52081201ac8a",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-59b95a4a-177",
+   "name": "Stone Place Park",
+   "area": "Somerville",
+   "lat": 42.38023,
+   "lng": -71.09462,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "59b95a4a-1771-49d2-b778-cc8648fb27c1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-fbaec27e-ef1",
+   "name": "Gold Star Mothers Park",
+   "area": "Cambridge",
+   "lat": 42.37298,
+   "lng": -71.0835,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "fbaec27e-ef1d-4ad6-aa83-f7d4c4676f4d",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-0d70ac25-eb3",
+   "name": "The Old North Bridge and Battlefield",
+   "area": "Boston",
+   "lat": 42.38057,
+   "lng": -71.06576,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "0d70ac25-eb34-4cb8-9f73-72035808536d",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-3d5b586c-807",
+   "name": "Sargents Wharf",
+   "area": "Boston",
+   "lat": 42.36436,
+   "lng": -71.04985,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "3d5b586c-8070-40cf-9e6c-6970c21f3a57",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-9c6a9b64-c72",
+   "name": "PORT Park",
+   "area": "Chelsea",
+   "lat": 42.38614,
+   "lng": -71.03283,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Chelsea.",
+   "verified": [],
+   "overture_id": "9c6a9b64-c721-4667-b475-7e4f9500a8be",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f1d81997-6e8",
+   "name": "Quigley Park",
+   "area": "Chelsea",
+   "lat": 42.38868,
+   "lng": -71.03619,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Chelsea.",
+   "verified": [],
+   "overture_id": "f1d81997-6e8f-4be3-a44f-ba3a7dcdc7a7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d1e41466-8ad",
+   "name": "North Bank Park Foot Bridge",
+   "area": "Cambridge",
+   "lat": 42.36964,
+   "lng": -71.06669,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "d1e41466-8ad6-4f8c-8da4-01183c7cc980",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-18384de2-4df",
+   "name": "Norman B. Leventhal Park",
+   "area": "Boston",
+   "lat": 42.35628,
+   "lng": -71.05569,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "18384de2-4dfd-4a3c-b7f7-4e0f71a2a70d",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4f4a1eca-8e3",
+   "name": "Mission Park",
+   "area": "Boston",
+   "lat": 42.33344,
+   "lng": -71.1101,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "4f4a1eca-8e32-4ce2-b455-03fec63b3894",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-040a7ab9-ed6",
+   "name": "South Boston Vietnam Memorial",
+   "area": "Boston",
+   "lat": 42.33657,
+   "lng": -71.03236,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "040a7ab9-ed66-4ec8-bb61-e334bf07120e",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-0415b301-76a",
+   "name": "Greene Rose Heritage Park",
+   "area": "Cambridge",
+   "lat": 42.36621,
+   "lng": -71.09482,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "0415b301-76a7-483b-8f97-d0787a47b8f3",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-2542d4d6-77f",
+   "name": "Chelsea Square",
+   "area": "Chelsea",
+   "lat": 42.38948,
+   "lng": -71.03957,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Chelsea.",
+   "verified": [],
+   "overture_id": "2542d4d6-77fb-4916-b25d-403f691277ea",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5e3ff767-edc",
+   "name": "Harvard Community Garden",
+   "area": "Cambridge",
+   "lat": 42.37171,
+   "lng": -71.11805,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "5e3ff767-edc4-4693-aed8-6e14b7361ba9",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-67d5de84-350",
+   "name": "Fidelis Way Park",
+   "area": "Boston",
+   "lat": 42.34784,
+   "lng": -71.1432,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "67d5de84-3501-4180-8067-06b2e3953738",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-71ba057c-725",
+   "name": "Centanni Way",
+   "area": "Cambridge",
+   "lat": 42.37017,
+   "lng": -71.07936,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "71ba057c-7256-42e8-9d4c-e813dc4570ec",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c0988b83-555",
+   "name": "King Bhumibol Adulyadej Square",
+   "area": "Cambridge",
+   "lat": 42.37226,
+   "lng": -71.12199,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Cambridge.",
+   "verified": [],
+   "overture_id": "c0988b83-555c-4122-8079-7fcde618e575",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-86ec4d52-b4d",
+   "name": "Pappas Way",
+   "area": "Boston",
+   "lat": 42.34403,
+   "lng": -71.03898,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "86ec4d52-b4d0-4282-85dc-05ca51b7fefe",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4a8869dc-979",
+   "name": "Library Park",
+   "area": "Boston",
+   "lat": 42.36072,
+   "lng": -71.12803,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "4a8869dc-9791-488b-9818-1c0ee6d11e09",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-63f7f179-5ef",
+   "name": "Edward Everett Square",
+   "area": "Dorchester",
+   "lat": 42.32051,
+   "lng": -71.06124,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Dorchester.",
+   "verified": [],
+   "overture_id": "63f7f179-5ef7-44ad-84e1-f3f881b959e7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f041455e-e62",
+   "name": "Jamaica Pond Park",
+   "area": "Boston",
+   "lat": 42.3214,
+   "lng": -71.12053,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f041455e-e628-46dd-b646-5851fe50ad5e",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-197a6103-1af",
+   "name": "Ringer Park",
+   "area": "Allston",
+   "lat": 42.35132,
+   "lng": -71.13748,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Allston.",
+   "verified": [],
+   "overture_id": "197a6103-1af0-43e8-a459-42fa5e69b811",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c87d7628-3cd",
+   "name": "Dorchester Heights National Historical Park",
+   "area": "Boston",
+   "lat": 42.33285,
+   "lng": -71.04575,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "c87d7628-3cd6-4b9e-ad9d-51ae55e0291b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-59058c79-733",
+   "name": "Chestnut Hill Park",
+   "area": "Boston",
+   "lat": 42.33536,
+   "lng": -71.1504,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "59058c79-7338-42b8-b500-539355d6c7c1",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-af1b20fb-2af",
+   "name": "Commonwealth Park",
+   "area": "Boston",
+   "lat": 42.34973,
+   "lng": -71.1398,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "af1b20fb-2af8-4eeb-b2fd-a7381c6aee13",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-2ff9854b-b8f",
+   "name": "Knyvet Square",
+   "area": "Brookline",
+   "lat": 42.34806,
+   "lng": -71.11534,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "2ff9854b-b8f2-429e-95bf-b5035f458bae",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7ba699a4-b04",
+   "name": "Joslin Park",
+   "area": "Boston",
+   "lat": 42.33825,
+   "lng": -71.10835,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "7ba699a4-b046-4ac2-b224-a428b2f02e4d",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-2bf9a805-d71",
+   "name": "Sugar Bowl",
+   "area": "Boston",
+   "lat": 42.32068,
+   "lng": -71.1175,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "2bf9a805-d716-42a9-8ad4-c90735d10b9c",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-dd602c53-61c",
+   "name": "Joseph Story Statue, Harvard Law School Library",
+   "area": "Cambridge",
+   "lat": 42.37752,
+   "lng": -71.11992,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Cambridge.",
+   "verified": [],
+   "overture_id": "dd602c53-61cb-493e-9ed5-590eb81c0010",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c1df7816-f1c",
+   "name": "Charles River Conservancy",
+   "area": "Cambridge",
+   "lat": 42.37358,
+   "lng": -71.11977,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "c1df7816-f1c2-4881-b2e4-f25d3a0a7bb9",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-56977e67-c6c",
+   "name": "Osgood Park",
+   "area": "Somerville",
+   "lat": 42.38366,
+   "lng": -71.10228,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "56977e67-c6c2-46cf-81ac-f3f82d4d4db0",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ca14033a-499",
+   "name": "Highland Park",
+   "area": "Boston",
+   "lat": 42.32511,
+   "lng": -71.09473,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "ca14033a-499e-41b3-adf6-03b92accbd37",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f62c1331-7f3",
+   "name": "Bynoe Park",
+   "area": "Boston",
+   "lat": 42.32933,
+   "lng": -71.07678,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f62c1331-7f36-48fd-9473-db9649534720",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-be7f74ce-e1a",
+   "name": "Braddock Park",
+   "area": "Boston",
+   "lat": 42.34434,
+   "lng": -71.07873,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "be7f74ce-e1a4-4d12-bdd7-49ca5316779f",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-5c1cea68-f74",
+   "name": "Concord Square",
+   "area": "Boston",
+   "lat": 42.33954,
+   "lng": -71.0786,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Boston.",
+   "verified": [],
+   "overture_id": "5c1cea68-f741-4132-a62b-87d5b78105ba",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-1b3ea3b5-359",
+   "name": "Childe Hassam Park",
+   "area": "Boston",
+   "lat": 42.3461,
+   "lng": -71.07473,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "1b3ea3b5-359a-4ef7-8bca-067479019516",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-fc83bf18-d17",
+   "name": "South End South Burying Ground",
+   "area": "Boston",
+   "lat": 42.33798,
+   "lng": -71.07396,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 25,
+   "cost_per_person": 0,
+   "description": "Burying ground in Boston.",
+   "verified": [],
+   "overture_id": "fc83bf18-d17c-47c1-92d0-3e2e3cc3f507",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f4abaa49-cfd",
+   "name": "Rolling Bridge Park",
+   "area": "Boston",
+   "lat": 42.34595,
+   "lng": -71.0572,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "f4abaa49-cfd1-4e0b-9a97-b4001f079af4",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-9ba615ad-7a0",
+   "name": "Moakley Park",
+   "area": "Boston",
+   "lat": 42.32925,
+   "lng": -71.0511,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "9ba615ad-7a01-4d05-8269-50fda34fd5ab",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-435cbc2b-1c6",
+   "name": "Wormwood Park",
+   "area": "Boston",
+   "lat": 42.34769,
+   "lng": -71.05035,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "435cbc2b-1c6e-435e-ad93-6fc80a0bb725",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-fc30318e-6b7",
+   "name": "Elm and Hampshire Plaza",
+   "area": "Cambridge",
+   "lat": 42.37056,
+   "lng": -71.09655,
+   "tags": [
+    "architecture"
+   ],
+   "visit_minutes": 15,
+   "cost_per_person": 0,
+   "description": "Square or plaza in Cambridge.",
+   "verified": [],
+   "overture_id": "fc30318e-6b75-4326-9486-ecba58dccf28",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a738c768-db5",
+   "name": "Dog Park at Edward Leathers Community Park",
+   "area": "Somerville",
+   "lat": 42.38702,
+   "lng": -71.09429,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Somerville.",
+   "verified": [],
+   "overture_id": "a738c768-db59-4852-9e50-84755c529643",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-97ed6338-d12",
+   "name": "Gore Park",
+   "area": "Cambridge",
+   "lat": 42.37264,
+   "lng": -71.08378,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "97ed6338-d123-4bcb-ba01-cc8c99dc22c7",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-66afe555-1f1",
+   "name": "Anthony Costa Park",
+   "area": "Cambridge",
+   "lat": 42.36776,
+   "lng": -71.08026,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "66afe555-1f18-4123-9b67-05d09126a681",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-22ced248-88a",
+   "name": "Peter Looney Park",
+   "area": "Boston",
+   "lat": 42.37417,
+   "lng": -71.06557,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "22ced248-88a4-4056-9791-ac68863e047f",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d42a198b-49e",
+   "name": "Charlestown Veterans Memorial Park",
+   "area": "Boston",
+   "lat": 42.37248,
+   "lng": -71.06187,
+   "tags": [
+    "history"
+   ],
+   "visit_minutes": 10,
+   "cost_per_person": 0,
+   "description": "Monument or memorial in Boston.",
+   "verified": [],
+   "overture_id": "d42a198b-49ee-43c1-b7f7-c18b86a172ea",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-8313890e-efb",
+   "name": "John Harvard Mall",
+   "area": "Boston",
+   "lat": 42.37262,
+   "lng": -71.06229,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "8313890e-efb8-4fa9-9fc1-a2ce2aafc674",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d8507d77-8d5",
+   "name": "Cardinal Cushing Memorial Park",
+   "area": "Boston",
+   "lat": 42.36156,
+   "lng": -71.06259,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d8507d77-8d5b-4761-88fc-b12081fa8255",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-c5fc0aad-7c0",
+   "name": "Menino Park",
+   "area": "Boston",
+   "lat": 42.37787,
+   "lng": -71.04815,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "c5fc0aad-7c0f-42a6-a456-0a13d2ecd420",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-87315d75-c1c",
+   "name": "Carlton's Wharf",
+   "area": "Boston",
+   "lat": 42.36884,
+   "lng": -71.04244,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "87315d75-c1c1-4d51-8f54-c4f09d48e429",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b950c761-14a",
+   "name": "Jardin Los Arcangels",
+   "area": "Chelsea",
+   "lat": 42.38961,
+   "lng": -71.04012,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 45,
+   "cost_per_person": 0,
+   "description": "Botanical garden in Chelsea.",
+   "verified": [],
+   "overture_id": "b950c761-14ad-4a94-a88f-a66d2d55af86",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ba703cd4-fb7",
+   "name": "Independence Square",
+   "area": "Boston",
+   "lat": 42.33578,
+   "lng": -71.03198,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "ba703cd4-fb7a-4627-bdb3-b350b192d659",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-f8d5684a-6f7",
+   "name": "Carson Beach",
+   "area": "Boston",
+   "lat": 42.32614,
+   "lng": -71.04757,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Beach in Boston.",
+   "verified": [],
+   "overture_id": "f8d5684a-6f7b-471b-a34f-6160bb180822",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-ea31a546-b1f",
+   "name": "Corey Hill Park",
+   "area": "Brookline",
+   "lat": 42.3429,
+   "lng": -71.13379,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "ea31a546-b1f5-4ef6-a5ca-a3ea2662a726",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-9bef3182-90b",
+   "name": "James P. Cronin Park",
+   "area": "Cambridge",
+   "lat": 42.36519,
+   "lng": -71.10659,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "9bef3182-90b8-4b5e-a59a-d3a034db34bd",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7c4a2246-05a",
+   "name": "Nashua Street Park",
+   "area": "Boston",
+   "lat": 42.36774,
+   "lng": -71.06658,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "7c4a2246-05a7-415e-abe1-30d42e1ff937",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-362d593f-b8c",
+   "name": "Olmsted Park",
+   "area": "Boston",
+   "lat": 42.32594,
+   "lng": -71.11488,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "362d593f-b8cb-460d-a1a4-6947bef9e847",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b9c47414-ab0",
+   "name": "Medal of Honor Park",
+   "area": "Boston",
+   "lat": 42.33601,
+   "lng": -71.03238,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "b9c47414-ab09-41d3-8f63-f1320a6a1a51",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-cf7e2247-bd7",
+   "name": "William G Maher Park",
+   "area": "Cambridge",
+   "lat": 42.38886,
+   "lng": -71.14902,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "cf7e2247-bd7b-45b5-8d98-f57dbe4147b4",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-76222a5c-c85",
+   "name": "Squirrel Brand Park",
+   "area": "Cambridge",
+   "lat": 42.36768,
+   "lng": -71.09658,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "76222a5c-c85c-47a2-8b29-f521fdfcadc4",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-50796f78-14d",
+   "name": "Mason Square",
+   "area": "Brookline",
+   "lat": 42.34806,
+   "lng": -71.11208,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "50796f78-14db-4fc2-ace8-f097fe7a32ac",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-b8c51be0-9cb",
+   "name": "Putnum Square Park",
+   "area": "Boston",
+   "lat": 42.38033,
+   "lng": -71.03303,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "b8c51be0-9cb0-4dfe-94b8-57698b546a0d",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4ce1e7d8-6e1",
+   "name": "Lars Anderson Park Brookline M",
+   "area": "Brookline",
+   "lat": 42.34656,
+   "lng": -71.11283,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "4ce1e7d8-6e1b-4cd3-bae4-9438d281e4dd",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-7100f191-462",
+   "name": "Emerson Garden",
+   "area": "Brookline",
+   "lat": 42.33224,
+   "lng": -71.12234,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Brookline.",
+   "verified": [],
+   "overture_id": "7100f191-462c-4c51-be3c-ebf8afd8e441",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-a4f41b62-e56",
+   "name": "Charleston Naval Yards",
+   "area": "Boston",
+   "lat": 42.34083,
+   "lng": -71.0757,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "a4f41b62-e560-41a1-971c-69e7ac97b3fe",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-73107144-630",
+   "name": "Channel Center Dog Park",
+   "area": "South Boston",
+   "lat": 42.3438,
+   "lng": -71.05263,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in South Boston.",
+   "verified": [],
+   "overture_id": "73107144-630a-4f2b-820a-819eceadbc17",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-e6846efe-c77",
+   "name": "Orchard Park",
+   "area": "Boston",
+   "lat": 42.32965,
+   "lng": -71.07688,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "e6846efe-c773-48ea-a744-9715256fd230",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-3e601b0e-d89",
+   "name": "James J Hurley Street Park",
+   "area": "Cambridge",
+   "lat": 42.36834,
+   "lng": -71.08185,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "3e601b0e-d891-47d0-a298-b4e6b59a5f39",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-983b4337-bfe",
+   "name": "Southwest Corridor Park",
+   "area": "Boston",
+   "lat": 42.34562,
+   "lng": -71.07811,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "983b4337-bfe8-41b7-bf95-c4fc397ba4b3",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-4cdbf14d-011",
+   "name": "Eden St Park Charlestown Ma",
+   "area": "Charlestown",
+   "lat": 42.37971,
+   "lng": -71.0681,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Charlestown.",
+   "verified": [],
+   "overture_id": "4cdbf14d-011d-481e-8e30-480f64a1ca33",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-d7a35ca9-3d0",
+   "name": "Krentzman Quadrangle",
+   "area": "Boston",
+   "lat": 42.34026,
+   "lng": -71.08837,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "d7a35ca9-3d05-4416-9ae2-9aa705722f34",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-dee581f1-fe9",
+   "name": "Halberstam Square",
+   "area": "Cambridge",
+   "lat": 42.3719,
+   "lng": -71.11775,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Cambridge.",
+   "verified": [],
+   "overture_id": "dee581f1-fe92-41da-ab97-f148c2232344",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-64669192-f77",
+   "name": "Raymond V. Mellone Park",
+   "area": "Boston",
+   "lat": 42.36059,
+   "lng": -71.12744,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "64669192-f775-406b-9f6b-929e48d2be5b",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
+  },
+  {
+   "id": "ov-eb09dd36-5f5",
+   "name": "Marine Industrial Park",
+   "area": "Boston",
+   "lat": 42.34394,
+   "lng": -71.03752,
+   "tags": [
+    "nature"
+   ],
+   "visit_minutes": 30,
+   "cost_per_person": 0,
+   "description": "Park in Boston.",
+   "verified": [],
+   "overture_id": "eb09dd36-5f53-4940-a611-91b1b62ebb94",
+   "open": "06:00",
+   "close": "22:00",
+   "note": "Outdoor place with no posted hours; 06:00-22:00 is an assumption."
   }
- ]
+ ],
+ "overture_release": "2026-11-18.0"
 }

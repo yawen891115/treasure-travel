@@ -1,14 +1,15 @@
 // Treasure Travel planning core, shared by the browser page and the serverless agent.
 // Places are real Boston landmarks at approximate coordinates; see the catalog for what was checked.
 
-// The catalog lives in app/data/boston_places.json, shared with the website. The page plans over
-// each place's usual daily window; the website also applies per-day exceptions (closed Tuesdays...).
+// The catalog lives in app/data/boston_places.json, shared with the website. The page uses only the
+// hand-checked places and plans over each one's usual daily window; the website also applies per-day
+// exceptions (closed Tuesdays...) and adds the imported outdoor places.
 import catalog from "../../app/data/boston_places.json" with { type: "json" };
 
 export const INTERESTS = catalog.interests;
 export const ORIGINS = catalog.origins;
 // cost = estimated price per person in USD; visit = typical minutes on site.
-export const PLACES = catalog.places.map((p) => ({
+export const PLACES = catalog.places.filter((p) => !p.overture_id).map((p) => ({
   id: p.id, name: p.name, area: p.area, lat: p.lat, lng: p.lng, tags: p.tags,
   open: p.open, close: p.close, visit: p.visit_minutes, cost: p.cost_per_person, blurb: p.description,
 }));

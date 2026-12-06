@@ -26,11 +26,15 @@ ALS_MODEL_FILE = Path(os.environ.get("ALS_MODEL_FILE") or DATA_DIR / "als_factor
 
 # Relevance first; popularity, rating and the visitor's own taste (ALS) only reorder near-ties.
 # Hand-set: there is no labelled query-to-place data to tune them on.
-QUERY_WEIGHTS = {"match": 1.0, "pop": 0.15, "rating": 0.10, "als": 0.25}
+# "checked" lifts the hand-checked places over the imported ones, which carry no popularity signal
+# and would otherwise crowd the well-known sights out of short queries like "history".
+QUERY_WEIGHTS = {"match": 1.0, "pop": 0.15, "rating": 0.10, "als": 0.25, "checked": 0.5}
 
 
 class PlaceIndex:
     """Search over ``places`` (one row per place). Subclasses fill in the attributes below."""
+
+    checked = 0.0  # 1.0 per place the catalog lists as hand-checked; the base index has none
 
     places: pd.DataFrame  # gmap_id, name, categories, price, lat, lng, hours
     vectorizer: TfidfVectorizer
@@ -100,6 +104,7 @@ class PlaceIndex:
             + w["pop"] * np.clip(self.pop_z, -2, 2)
             + w["rating"] * np.clip(self.rating_z, -2, 2)
             + w["als"] * np.clip(self._taste(liked, disliked), -2, 2)
+            + w["checked"] * self.checked
         )
         excluded = {self.by_id[p] for p in exclude if p in self.by_id}
         results = []
@@ -168,6 +173,7 @@ class Catalog(PlaceIndex):
         self.vectorizer = TfidfVectorizer(stop_words="english", sublinear_tf=True)
         self.place_matrix = self.vectorizer.fit_transform(text)
         self.pop_z = np.zeros(len(rows))  # the curated list has no popularity or rating signal
+        self.checked = np.array([0.0 if "overture_id" in p else 1.0 for p in data["places"]])
         self.rating_z = np.zeros(len(rows))
         self.hours = [parse_hours(h) for h in self.places["hours"]]
         self.by_id = {pid: i for i, pid in enumerate(self.places["gmap_id"])}

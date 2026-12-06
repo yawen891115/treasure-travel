@@ -44,7 +44,7 @@ After a deploy, the Acceptance workflow signs up a throwaway member, plans a tri
 | Part | Today | To make it live |
 |---|---|---|
 | Rule-based planner | Works, free | None |
-| Place data | 38 Boston places. 22 have hours checked on the venue's own site on 2026-12-06 (16 also prices), with the link kept in `app/data/boston_places.json`; the 14 parks, streets and areas, plus Faneuil Hall and Bunker Hill, are estimates. Visit lengths are always estimates | Hours change by season: re-check before relying on them (`verified`, `source` and `checked` say what and when) |
+| Place data | 230 Boston places in `app/data/boston_places.json`. 38 are hand-picked sights: 22 have hours checked on the venue's own site on 2026-12-06 (16 also prices), the other 16 are estimates. 192 outdoor places (parks, squares, monuments) are imported from Overture Maps with real names and coordinates but assumed hours (`app/scripts/import_overture.py`). Visit lengths are always estimates | Hours change by season: re-check before relying on them (`verified`, `source` and `checked` say what and when) |
 | Claude planner | Code and tests done; not yet run against the real model | Set `ANTHROPIC_API_KEY`, then run the **Live check** workflow (see `deploy/CHECKLIST.md`) |
 | Google Maps hours and routes | Code and tests done; not yet run live | Set `GOOGLE_MAPS_API_KEY`, run **Live check → find-place-ids**, confirm the matches |
 | ALS taste ranking | Wired into search; inactive until a model file exists | After launch: `manage.py export_interactions`, then `training/scripts/train_site_als.py` |

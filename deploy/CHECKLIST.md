@@ -47,7 +47,7 @@ Run **checks**: it plans one trip with the real model and our validator, and pri
 
 ## Known limits
 
-- Place data is a catalog of 38 Boston places. Hours of 22 were checked on the venues' own sites on 2026-12-06 and drift with the seasons (re-check before launch and each season); the rest, and all visit lengths, are estimates.
+- Place data is a catalog of 230 Boston places. Hours of 22 were checked on the venues' own sites on 2026-12-06 and drift with the seasons (re-check before launch and each season). 192 imported outdoor places (Overture Maps) have real names and coordinates, some of them off, and assumed hours. Everything else, and all visit lengths, are estimates.
 - Live Google Maps hours and routes (`MAPS_MODE=google`) need a verified place-ID file that this repository does not include.
 - The daily budget is a soft cap: requests already running can push a day slightly past it.
 - Not load-tested beyond the acceptance run.
