@@ -1,8 +1,8 @@
 # Treasure Travel
 
-A day-trip planner. Say who is going, when, your budget and what you like; it returns a schedule where every stop is open when you arrive, the total fits your budget and no walk is longer than you allow. A free rule-based planner works offline, and an optional Claude agent builds plans with tools and is checked by the same validator.
+A Boston day-trip planner. Say who is going, when, your budget and what you like; it returns a schedule where every stop is open when you arrive, the total fits your budget and no walk is longer than you allow.
 
-**[Live demo](https://claude.ai/artifact/8EVqRbsWzXnT6ukGgxUGA4)** (rule-based planner over 38 Boston places; source in [demo/](demo/)).
+**[Live demo](https://claude.ai/artifact/8EVqRbsWzXnT6ukGgxUGA4)** (static page, 38 Boston places; source in [demo/](demo/)).
 
 *Written in 2026 for the 2024–25 Treasure Travel project; no usage data from the original launch is included.*
 
@@ -12,22 +12,41 @@ python app/manage.py migrate
 python app/manage.py runserver        # http://127.0.0.1:8000
 ```
 
-Set `AGENT_BACKEND=claude` and the keys in `.env.example` for the live model.
+## How a plan is made
+
+1. **Rank** places for what you asked: TF-IDF text match, popularity and rating, plus your taste (ALS) once you have liked or disliked a place.
+2. **Plan** stops in order, skipping any that are closed, too far or over budget. A free rule-based planner does this; an optional Claude agent can do it with tools instead.
+3. **Check** the plan with an independent validator (hours, budget, travel time) before showing it.
+
+## What is in the repository
 
 | Folder | What |
 |---|---|
-| `app/` | Django site and planner: agent, validator, accounts, rate limits, daily budget, privacy and terms pages |
-| `demo/` | The one-page demo |
+| `app/` | The Django website and the planner: ranking, planner, validator, accounts, rate limits, daily budget, privacy and terms pages |
+| `training/` | Trains and evaluates the ranking model (PySpark ALS), and the experiments behind the numbers below |
+| `demo/` | The one-page static demo |
 | `deploy/` | Dockerfile and `CHECKLIST.md` for a Render launch (`render.yaml` in the root) |
-| `benchmark/` | Research code: ranking experiments on 2021 review data |
+
+Ranking experiment (Boston, 22,287 users, last 2 reviews held out): popularity only NDCG@5 0.0311, plus rating and TF-IDF 0.0334, plus ALS 0.0441. Details in [training/](training/).
 
 ## Tests
 
-`pytest`, `python app/manage.py test planner` and `cd demo && npm test` run in CI. After a deploy, the Acceptance workflow signs up a throwaway member, plans a trip, rates a stop and deletes the account.
+```bash
+pip install -r requirements-dev.txt
+pytest                      # website and training tests
+cd demo && npm ci && npm test
+```
 
-## Limits
+After a deploy, the Acceptance workflow signs up a throwaway member, plans a trip, rates a stop and deletes the account.
 
-- The catalog is 38 hand-written Boston places; hours, prices and visit lengths are estimates.
-- The ranking benchmark used a 2021 snapshot of review data that is not included; the site does not use it.
-- Live Google Maps hours and routes need a verified place-ID file that is not included.
-- The AI planner and a public launch have not been run here: no API key or hosting account was available. See `deploy/CHECKLIST.md`.
+## Which parts use real data or live services
+
+| Part | Today | To make it live |
+|---|---|---|
+| Rule-based planner | Works, free | None |
+| Place data | 38 hand-written Boston places; hours, prices and visit lengths are estimates | Verify against each place's official page (`app/data/boston_places.json`) |
+| Claude planner | Code and tests done; not yet run against the real model | Set `ANTHROPIC_API_KEY`, then run the **Live check** workflow (see `deploy/CHECKLIST.md`) |
+| Google Maps hours and routes | Code and tests done; not yet run live | Set `GOOGLE_MAPS_API_KEY`, run **Live check → find-place-ids**, confirm the matches |
+| ALS taste ranking | Wired into search; inactive until a model file exists | After launch: `manage.py export_interactions`, then `training/scripts/train_site_als.py` |
+
+The ranking experiments used a 2021 snapshot of review data that is not included, and the website does not ship it. See [NOTICE.md](NOTICE.md).
