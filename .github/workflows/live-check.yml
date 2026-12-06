@@ -1,0 +1,46 @@
+name: Live check
+# Run by hand: Actions -> Live check -> Run workflow. Uses your keys, stored as repository secrets
+# (Settings -> Secrets and variables -> Actions). Keys never appear in the code or the logs.
+#   Secrets:   ANTHROPIC_API_KEY, GOOGLE_MAPS_API_KEY
+#   Variables: LLM_MODEL, PRICE_IN_PER_MTOK, PRICE_OUT_PER_MTOK
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to run
+        type: choice
+        options:
+          - checks (Claude plan and Google hours, as far as keys are set)
+          - find-place-ids (match the 38 places to Google place IDs)
+        default: checks (Claude plan and Google hours, as far as keys are set)
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      PRICE_IN_PER_MTOK: ${{ vars.PRICE_IN_PER_MTOK }}
+      PRICE_OUT_PER_MTOK: ${{ vars.PRICE_OUT_PER_MTOK }}
+      GOOGLE_PLACE_IDS_FILE: app/data/google_place_ids.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - run: pip install -r app/requirements.txt
+      - name: Checks
+        if: startsWith(inputs.what, 'checks')
+        run: |
+          [ -f "$GOOGLE_PLACE_IDS_FILE" ] || unset GOOGLE_PLACE_IDS_FILE
+          python app/scripts/live_check.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Find place IDs
+        if: startsWith(inputs.what, 'find-place-ids')
+        run: python app/scripts/find_place_ids.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: startsWith(inputs.what, 'find-place-ids')
+        with:
+          name: google_place_ids.candidates
+          path: google_place_ids.candidates.json
