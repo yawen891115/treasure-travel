@@ -41,15 +41,37 @@ class TripAgent:
         self.llm, self.index, self.maps = llm, index, maps
         self.use_tools, self.max_steps, self.max_seconds = use_tools, max_steps, max_seconds
 
-    def run(self, user_text, request=None, history=None, preferences=None, candidates=None):
-        """One user turn. Returns dict with itinerary, reply text, updated preferences and usage."""
-        box = ToolBox(self.index, self.maps, request=request, preferences=preferences)
-        tools = ALL_TOOLS if self.use_tools else [SUBMIT]
+    def _prompt(self, box, user_text, history, candidates):
+        """The system prompt and message list for this turn."""
         system = RULES_WITH_TOOLS if self.use_tools else RULES_NO_TOOLS
         if box.preferences:
             system += "\nShared trip preferences so far: " + json.dumps(box.preferences)
         content = user_text if not candidates else user_text + "\n\n" + candidates_text(candidates)
-        messages = list(history or []) + [{"role": "user", "content": content}]
+        return system, list(history or []) + [{"role": "user", "content": content}]
+
+    @staticmethod
+    def _run_tools(box, calls):
+        """Run the model's tool calls; once a plan is accepted, later calls are ignored."""
+        results = []
+        for call in calls:
+            if box.submitted is not None:
+                result = {"error": "ignored after accepted itinerary"}
+            else:
+                result = box.run(call.name, call.input)
+            results.append(
+                {
+                    "type": "tool_result",
+                    "tool_use_id": call.id,
+                    "content": tool_result_text(result),
+                }
+            )
+        return results
+
+    def run(self, user_text, request=None, history=None, preferences=None, candidates=None):
+        """One user turn. Returns dict with itinerary, reply text, updated preferences and usage."""
+        box = ToolBox(self.index, self.maps, request=request, preferences=preferences)
+        tools = ALL_TOOLS if self.use_tools else [SUBMIT]
+        system, messages = self._prompt(box, user_text, history, candidates)
         usage = {"input_tokens": 0, "output_tokens": 0}
         reply, steps, started = "", 0, time.monotonic()
         for steps in range(1, self.max_steps + 1):
@@ -66,20 +88,7 @@ class TripAgent:
             calls = [b for b in resp.content if b.type == "tool_use"]
             if not calls:  # the model answered in words (e.g. asked a question)
                 break
-            results = []
-            for c in calls:
-                if box.submitted is not None:
-                    result = {"error": "ignored after accepted itinerary"}
-                else:
-                    result = box.run(c.name, c.input)
-                results.append(
-                    {
-                        "type": "tool_result",
-                        "tool_use_id": c.id,
-                        "content": tool_result_text(result),
-                    }
-                )
-            messages.append({"role": "user", "content": results})
+            messages.append({"role": "user", "content": self._run_tools(box, calls)})
             if box.submitted is not None:  # plan accepted -> done
                 reply = box.submitted.get("summary") or reply
                 break

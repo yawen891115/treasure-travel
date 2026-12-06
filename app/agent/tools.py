@@ -2,6 +2,7 @@
 
 import json
 import math
+from datetime import date
 
 from agent.maps import hours_text
 from agent.constraints import DAYS, hhmm_to_min, place_cost
@@ -103,6 +104,44 @@ SUBMIT = {
 ALL_TOOLS = [SEARCH, HOURS, TRAVEL, BUDGET, PREFS, SUBMIT]
 
 
+PREFERENCE_KEYS = frozenset(
+    "group_size date day start end budget interests mode max_leg_minutes members origin".split()
+)
+
+
+def _check_number(key, value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{key} must be numeric")
+    if not math.isfinite(value):
+        raise ValueError(f"{key} must be finite")
+    if key == "group_size" and not float(value).is_integer():
+        raise ValueError("group_size must be a whole number")
+    if value < (1 if key == "group_size" else 0):
+        raise ValueError(f"invalid {key}")
+
+
+def checked_preferences(preferences):
+    """The allowed keys of a preferences update, validated. Raises ValueError if one is invalid."""
+    if not isinstance(preferences, dict):
+        raise ValueError("preferences must be an object")
+    updates = {k: v for k, v in preferences.items() if k in PREFERENCE_KEYS}
+    for key in ("start", "end"):
+        if key in updates:
+            hhmm_to_min(updates[key])
+    for key in ("group_size", "max_leg_minutes", "budget"):
+        if key in updates:
+            _check_number(key, updates[key])
+    if "mode" in updates and updates["mode"] not in ("walk", "drive"):
+        raise ValueError("mode must be walk or drive")
+    if "day" in updates:
+        updates["weekday"] = DAYS.index(str(updates["day"]).lower())
+    if "date" in updates:
+        trip_date = date.fromisoformat(updates["date"])
+        updates["weekday"] = trip_date.weekday()
+        updates["day"] = DAYS[trip_date.weekday()]
+    return updates
+
+
 class ToolBox:
     """Runs tool calls for one trip. `request` holds the trip's facts (start, day, budget...)."""
 
@@ -183,45 +222,7 @@ class ToolBox:
         }
 
     def _update_trip_preferences(self, preferences):
-        if not isinstance(preferences, dict):
-            raise ValueError("preferences must be an object")
-        allowed = {
-            "group_size",
-            "date",
-            "day",
-            "start",
-            "end",
-            "budget",
-            "interests",
-            "mode",
-            "max_leg_minutes",
-            "members",
-            "origin",
-        }
-        updates = {k: v for k, v in preferences.items() if k in allowed}
-        for key in ("start", "end"):
-            if key in updates:
-                hhmm_to_min(updates[key])
-        for key in ("group_size", "max_leg_minutes", "budget"):
-            if key in updates:
-                if isinstance(updates[key], bool) or not isinstance(updates[key], (int, float)):
-                    raise ValueError(f"{key} must be numeric")
-                if not math.isfinite(updates[key]):
-                    raise ValueError(f"{key} must be finite")
-                if key == "group_size" and not float(updates[key]).is_integer():
-                    raise ValueError("group_size must be a whole number")
-                if updates[key] < 0 or (key == "group_size" and updates[key] < 1):
-                    raise ValueError(f"invalid {key}")
-        if "mode" in updates and updates["mode"] not in ("walk", "drive"):
-            raise ValueError("mode must be walk or drive")
-        if "day" in updates:
-            updates["weekday"] = DAYS.index(str(updates["day"]).lower())
-        if "date" in updates:
-            from datetime import date
-
-            trip_date = date.fromisoformat(updates["date"])
-            updates["weekday"] = trip_date.weekday()
-            updates["day"] = DAYS[trip_date.weekday()]
+        updates = checked_preferences(preferences)
         self.preferences.update(updates)
         self.request.update(updates)
         if getattr(self.maps, "name", None) == "google":

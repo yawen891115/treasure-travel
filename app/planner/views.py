@@ -202,43 +202,104 @@ def _warnings(itinerary, prefs, idx):
     return out
 
 
+def _read_message(request):
+    """The message in the JSON body, or None if the body is not {"message": "<1-8000 chars>"}."""
+    try:
+        data = json.loads(request.body)
+        if not isinstance(data, dict) or not isinstance(data.get("message"), str):
+            return None
+        message = data["message"].strip()
+    except (ValueError, TypeError):
+        return None
+    return message if message and len(message) <= MAX_MESSAGE_LENGTH else None
+
+
+def _quota_error(user):
+    """Reserve today's quota for a paid-mode request; an error response if there is none left."""
+    try:
+        quota.reserve(user)
+    except quota.QuotaExceeded as exc:
+        status = 429 if exc.code == "daily_limit_reached" else 503
+        response = JsonResponse({"error": exc.code}, status=status)
+        response["Retry-After"] = str(exc.retry_after)
+        return response
+    return None
+
+
+def _run_planner(message, history, prefs):
+    agent = get_agent()
+    candidates = (
+        None if settings.AGENT_BACKEND == "offline" else agent.index.search(message, k=10) or None
+    )
+    result = agent.run(
+        message, request=dict(prefs), history=history, preferences=prefs, candidates=candidates
+    )
+    return agent, result
+
+
+def _stops_payload(itinerary, index):
+    """Each stop with the name, categories and estimated cost the page shows."""
+    stops = []
+    for stop in itinerary["stops"] if itinerary else []:
+        row = index.places.iloc[index.by_id[stop["place_id"]]]
+        stops.append(
+            {
+                **stop,
+                "name": row["name"],
+                "categories": row["categories"],
+                "est_cost": place_cost(row),
+            }
+        )
+    return stops
+
+
+def _remember_turn(request, user, message, reply, result, history):
+    """Keep a short text-only history for the next turn, and log the trip.
+
+    With live Google data nothing is kept: provider-derived hours and routes must not enter
+    sessions or logs, so the live endpoint is stateless and each message carries the full trip.
+    """
+    if settings.MAPS_MODE == "google":
+        request.session.pop("history", None)
+        request.session.pop("preferences", None)
+        return
+    itinerary = result["itinerary"]
+    history_reply = reply
+    if itinerary:
+        history_reply += "\nPrevious itinerary: " + json.dumps(itinerary, ensure_ascii=False)
+    turn = [{"role": "user", "content": message}, {"role": "assistant", "content": history_reply}]
+    request.session["history"] = (history + turn)[-MAX_HISTORY:]
+    request.session["preferences"] = result["preferences"]
+    TripLog.objects.create(
+        user=user,
+        session_key=request.session.session_key,
+        user_text=message,
+        reply=reply,
+        itinerary=itinerary,
+        tool_calls=result["tool_calls"],
+    )
+
+
 @require_POST
 @never_cache
 @bounded_endpoint("chat", paid_access=True)
 def api_chat(request):
-    try:
-        data = json.loads(request.body)
-        if not isinstance(data, dict) or not isinstance(data.get("message"), str):
-            raise ValueError("message must be a string")
-        message = data["message"].strip()
-    except (ValueError, TypeError):
-        return HttpResponseBadRequest('send JSON like {"message": "..."}')
-    if not message or len(message) > MAX_MESSAGE_LENGTH:
-        return HttpResponseBadRequest("message must contain 1 to 8000 characters")
+    message = _read_message(request)
+    if message is None:
+        return HttpResponseBadRequest(
+            f'send JSON like {{"message": "..."}} with 1 to {MAX_MESSAGE_LENGTH} characters'
+        )
     user = _member(request)
-    if paid_mode():
-        try:
-            quota.reserve(user)
-        except quota.QuotaExceeded as exc:
-            status = 429 if exc.code == "daily_limit_reached" else 503
-            response = JsonResponse({"error": exc.code}, status=status)
-            response["Retry-After"] = str(exc.retry_after)
-            return response
+    if paid_mode() and (error := _quota_error(user)):
+        return error
     if not request.session.session_key:
         request.session.save()
-    history = request.session.get("history", []) if settings.MAPS_MODE != "google" else []
-    prefs = request.session.get("preferences", {}) if settings.MAPS_MODE != "google" else {}
+    stateful = settings.MAPS_MODE != "google"
+    history = request.session.get("history", []) if stateful else []
+    prefs = request.session.get("preferences", {}) if stateful else {}
 
     try:
-        agent = get_agent()
-        candidates = (
-            None
-            if settings.AGENT_BACKEND == "offline"
-            else agent.index.search(message, k=10) or None
-        )
-        result = agent.run(
-            message, request=dict(prefs), history=history, preferences=prefs, candidates=candidates
-        )
+        agent, result = _run_planner(message, history, prefs)
     except Exception as exc:
         # Never send provider exceptions, credentials, or debug traces to the browser.
         logger.warning("Planner unavailable (%s)", type(exc).__name__)
@@ -248,52 +309,15 @@ def api_chat(request):
     if paid_mode():
         quota.record_spend(user, result.get("usage", {}))
     itinerary = result["itinerary"]
-    stops = []
-    if itinerary:
-        for s in itinerary["stops"]:
-            item = agent.index.by_id[s["place_id"]]
-            row = agent.index.places.iloc[item]
-            stops.append(
-                {
-                    **s,
-                    "name": row["name"],
-                    "categories": row["categories"],
-                    "est_cost": place_cost(row),
-                }
-            )
     reply = result["reply"] or (
         "Here is a plan." if itinerary else "Could you tell me more about your trip?"
     )
-
-    # keep a short text-only history so the next turn has context
-    history_reply = reply
-    if itinerary:
-        history_reply += "\nPrevious itinerary: " + json.dumps(itinerary, ensure_ascii=False)
-    history = (
-        history
-        + [{"role": "user", "content": message}, {"role": "assistant", "content": history_reply}]
-    )[-MAX_HISTORY:]
-    if settings.MAPS_MODE == "google":
-        # Provider-derived summaries/hours/routes must not enter persistent logs or sessions.
-        # The live endpoint is stateless between turns; supply full trip facts each time.
-        request.session.pop("history", None)
-        request.session.pop("preferences", None)
-    else:
-        request.session["history"] = history
-        request.session["preferences"] = result["preferences"]
-        TripLog.objects.create(
-            user=user,
-            session_key=request.session.session_key,
-            user_text=message,
-            reply=reply,
-            itinerary=itinerary,
-            tool_calls=result["tool_calls"],
-        )
+    _remember_turn(request, user, message, reply, result, history)
     return JsonResponse(
         {
             "reply": reply,
-            "stops": stops,
-            "history_persisted": settings.MAPS_MODE != "google",
+            "stops": _stops_payload(itinerary, agent.index),
+            "history_persisted": stateful,
             "quota_left": _quota_left(request),
             "data_source": _data_source(),
             "preferences": result["preferences"],
