@@ -19,7 +19,7 @@ from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
 from agent.agent import TripAgent
-from agent.llm import ClaudeLLM, FakeLLM
+from agent.llm import ClaudeLLM
 from agent.maps import make_maps
 from agent.index import DEFAULT_CATALOG, Catalog
 from agent.offline import OfflinePlanner
@@ -41,8 +41,7 @@ def get_agent():
     index = Catalog()
     if settings.AGENT_BACKEND == "offline":
         return OfflinePlanner(index, make_maps(index))
-    llm = ClaudeLLM() if settings.AGENT_BACKEND == "claude" else FakeLLM()
-    return TripAgent(llm, index, make_maps(index), use_tools=True)
+    return TripAgent(ClaudeLLM(), index, make_maps(index), use_tools=True)
 
 
 def _member(request):

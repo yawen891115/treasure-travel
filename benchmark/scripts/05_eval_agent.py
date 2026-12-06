@@ -22,10 +22,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "app"))  # the product code (agent/)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "app" / "tests"))  # fake_llm.py
 from dotenv import load_dotenv  # noqa: E402
 
 from agent.agent import TripAgent  # noqa: E402
-from agent.llm import ClaudeLLM, FakeLLM  # noqa: E402
+from agent.llm import ClaudeLLM  # noqa: E402
+from fake_llm import FakeLLM  # noqa: E402
 from agent.maps import OfflineMaps  # noqa: E402
 from agent.validator import validate  # noqa: E402
 from src import config  # noqa: E402

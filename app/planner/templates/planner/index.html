@@ -51,9 +51,7 @@
   <p>Live planning needs an account. <a href="/accounts/login/">Sign in</a>{% if signup_enabled %} or <a href="/accounts/signup/">create one</a>{% endif %}</p>
 {% endif %}
 </header>
-{% if backend == "fake" %}
-<div class="demo">Demo mode: a scripted planner answers. Add ANTHROPIC_API_KEY to .env to use the real model.</div>
-{% elif backend == "offline" %}
+{% if backend == "offline" %}
 <div class="demo">Offline mode: deterministic constraint-aware planning, not an LLM. Uses dataset hours and estimated costs/travel times.</div>
 {% endif %}
 {% if maps_mode == "google" %}

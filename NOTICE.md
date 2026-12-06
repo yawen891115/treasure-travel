@@ -4,4 +4,4 @@ The website plans over `app/data/boston_places.json`: 38 real Boston landmarks a
 
 `benchmark/` ran on UCSD Google Local reviews and Boston GIS data downloaded for local research. The data source asks for citations of UCTopic (ACL 2022) and Personalized Showcases (SIGIR 2023). This repository does not contain or redistribute that data, and the website does not use it. Check the source terms before reusing it, especially for commercial use.
 
-No credentials, databases or trained artifacts are included. Dependency and template licences remain with their owners; `mobile/LICENSE` covers the material it names. No project-wide open-source licence is granted by this notice.
+No credentials, databases or trained artifacts are included. Dependency and template licences remain with their owners. No project-wide open-source licence is granted by this notice.

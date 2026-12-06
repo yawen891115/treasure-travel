@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 100
-extend-exclude = ["app/planner/migrations", "demo/node_modules", "mobile/node_modules"]
+extend-exclude = ["app/planner/migrations", "demo/node_modules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]

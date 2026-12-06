@@ -4,7 +4,6 @@
 var
 benchmark
 demo
-mobile
 **/__pycache__
 **/*.pyc
 **/.pytest_cache

@@ -20,7 +20,6 @@ Set `AGENT_BACKEND=claude` and the keys in `.env.example` for the live model.
 | `demo/` | The one-page demo |
 | `deploy/` | Dockerfile and `CHECKLIST.md` for a Render launch (`render.yaml` in the root) |
 | `benchmark/` | Research code: ranking experiments on 2021 review data |
-| `mobile/` | Expo prototype |
 
 ## Tests
 

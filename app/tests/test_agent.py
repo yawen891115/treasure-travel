@@ -12,7 +12,7 @@ def index():
 
 def test_agent_with_tools_checks_hours_and_submits(index):
     from agent.agent import TripAgent
-    from agent.llm import FakeLLM
+    from fake_llm import FakeLLM
     from agent.maps import OfflineMaps
 
     agent = TripAgent(FakeLLM(), index, OfflineMaps(index), use_tools=True)
@@ -34,7 +34,7 @@ def test_tools_return_errors_instead_of_crashing(index):
 
 def test_agent_stops_when_a_plan_takes_too_long(index):
     from agent.agent import TIMEOUT_REPLY, TripAgent
-    from agent.llm import FakeLLM
+    from fake_llm import FakeLLM
     from agent.maps import OfflineMaps
 
     agent = TripAgent(FakeLLM(), index, OfflineMaps(index), use_tools=True, max_seconds=-1)

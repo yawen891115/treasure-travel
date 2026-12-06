@@ -99,13 +99,13 @@ STORAGES = {
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# "offline" = deterministic planner; "claude" = API; "fake" = scripted test fixture
+# "offline" = free rule-based planner; "claude" = live model
 AGENT_BACKEND = os.environ.get(
     "AGENT_BACKEND", "claude" if os.environ.get("ANTHROPIC_API_KEY") else "offline"
 )
 
-if AGENT_BACKEND not in {"claude", "fake", "offline"}:
-    raise ImproperlyConfigured("AGENT_BACKEND must be claude, offline or fake.")
+if AGENT_BACKEND not in {"claude", "offline"}:
+    raise ImproperlyConfigured("AGENT_BACKEND must be claude or offline.")
 
 
 MAPS_MODE = os.environ.get("MAPS_MODE", "offline")

@@ -25,9 +25,6 @@ benchmark/survey/survey_summary.md
 !benchmark/artifacts/.gitkeep
 # Node
 demo/node_modules/
-mobile/node_modules/
-mobile/.expo/
-mobile/dist-ios/
 # OS / editor
 .DS_Store
 .idea/

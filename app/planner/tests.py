@@ -1,4 +1,4 @@
-"""Website tests. They use the fake planner, so no API key or money is needed.
+"""Website tests. They use the free offline planner, so no API key or money is needed.
 
 python app/manage.py test planner
 """
@@ -12,7 +12,7 @@ from planner import views
 from planner.models import PlaceFeedback, TripLog
 
 
-@override_settings(AGENT_BACKEND="fake", PLANNER_LIMITS_ENABLED=False)
+@override_settings(AGENT_BACKEND="offline", PLANNER_LIMITS_ENABLED=False)
 class ChatTests(TestCase):
     def setUp(self):
         views.get_agent.cache_clear()
