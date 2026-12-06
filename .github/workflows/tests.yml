@@ -13,7 +13,6 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check . && ruff format --check .
       - run: python -m pytest app/tests -q
-      - run: python app/manage.py test planner
       - run: python app/manage.py makemigrations --check --dry-run
 
   benchmark:

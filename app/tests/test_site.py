@@ -1,6 +1,6 @@
 """Website tests. They use the free offline planner, so no API key or money is needed.
 
-python app/manage.py test planner
+pytest app/tests/test_site.py
 """
 
 import json
