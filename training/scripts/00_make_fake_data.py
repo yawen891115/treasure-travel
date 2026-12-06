@@ -3,7 +3,7 @@
     python scripts/00_make_fake_data.py
 
 It writes data/raw/meta-FAKE.json.gz and data/raw/review-FAKE_10.json.gz.
-Use it to check that every script runs. Never put numbers from fake data on a resume.
+Use it to check that every script runs. Never report numbers from fake data.
 """
 
 import gzip

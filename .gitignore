@@ -13,16 +13,16 @@ app/staticfiles/
 *.sqlite3
 *.log
 # research data and generated files (too big for Git, or not ours to publish)
-benchmark/data/*
-benchmark/artifacts/*
-benchmark/audit/
-benchmark/results/agent_runs_*.jsonl
-benchmark/results/practice/
-benchmark/survey/responses.csv
-benchmark/survey/requests_from_survey.jsonl
-benchmark/survey/survey_summary.md
-!benchmark/data/.gitkeep
-!benchmark/artifacts/.gitkeep
+training/data/*
+training/artifacts/*
+training/audit/
+training/results/agent_runs_*.jsonl
+training/results/practice/
+training/survey/responses.csv
+training/survey/requests_from_survey.jsonl
+training/survey/survey_summary.md
+!training/data/.gitkeep
+!training/artifacts/.gitkeep
 # Node
 demo/node_modules/
 # OS / editor

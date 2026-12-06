@@ -2,7 +2,7 @@
 .github
 .env
 var
-benchmark
+training
 demo
 **/__pycache__
 **/*.pyc

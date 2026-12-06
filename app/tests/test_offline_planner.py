@@ -55,7 +55,7 @@ class StubIndex:
         )
         self.by_id = {p: i for i, p in enumerate(self.places["gmap_id"])}
 
-    def search(self, query, k=100):
+    def search(self, query, k=100, **kwargs):
         return [{"place_id": p} for p in self.by_id][:k]
 
 

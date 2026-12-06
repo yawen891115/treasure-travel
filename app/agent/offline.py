@@ -169,7 +169,14 @@ class OfflinePlanner:
         }
 
     def plan(self, req, candidates=None):
-        rows = candidates if candidates is not None else self.index.search(req["query"], k=100)
+        rows = candidates
+        if rows is None:
+            rows = self.index.search(
+                req["query"],
+                k=100,
+                liked=req.get("liked_places", ()),
+                disliked=req.get("disliked_places", ()),
+            )
         seen, stops = set(), []
         now, end = hhmm_to_min(req["start"]), hhmm_to_min(req["end"])
         loc = float(req["origin"]["lat"]), float(req["origin"]["lng"])

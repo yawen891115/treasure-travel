@@ -1,4 +1,4 @@
-"""Step 2: the ranking experiments (the core of the resume bullets).
+"""Step 2: the ranking experiments (popularity, TF-IDF and ALS, compared on held-out visits).
 
     python scripts/02_rank_experiments.py            # needs Java for PySpark ALS
     python scripts/02_rank_experiments.py --skip-als # baseline only (if Java is not installed yet)

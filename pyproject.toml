@@ -6,6 +6,6 @@ extend-exclude = ["app/planner/migrations", "demo/node_modules"]
 select = ["E", "F", "W"]
 
 [tool.pytest.ini_options]
-testpaths = ["app/tests", "benchmark/tests"]
-pythonpath = ["app", "benchmark", "app/tests"]  # benchmark tests reuse the app test stubs
+testpaths = ["app/tests", "training/tests"]
+pythonpath = ["app", "training", "app/tests"]  # training tests reuse the app test stubs
 DJANGO_SETTINGS_MODULE = "travel_site.settings"

@@ -15,7 +15,7 @@ jobs:
       - run: python -m pytest app/tests -q
       - run: python app/manage.py makemigrations --check --dry-run
 
-  benchmark:
+  training:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,9 +26,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - run: pip install -r benchmark/requirements.txt
+      - run: pip install -r training/requirements.txt
       - name: Run the pipeline on fake data
-        working-directory: benchmark
+        working-directory: training
         run: |
           python scripts/00_make_fake_data.py
           python scripts/01_prepare_data.py --state FAKE
@@ -36,7 +36,7 @@ jobs:
           python scripts/04_make_test_requests.py --n 20
           python scripts/05_eval_agent.py --fake-llm --n 5
           python scripts/06_eval_offline.py --n 20
-      - run: python -m pytest benchmark/tests -q
+      - run: python -m pytest training/tests -q
 
   demo:
     runs-on: ubuntu-latest

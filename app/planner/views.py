@@ -226,14 +226,35 @@ def _quota_error(user):
     return None
 
 
-def _run_planner(message, history, prefs):
+TASTE_KEYS = ("liked_places", "disliked_places")
+
+
+def _taste(request, user):
+    """Place ids this visitor liked and disliked: their latest rating of each place."""
+    own = PlaceFeedback.objects.filter(user=user) if user else None
+    if own is None:
+        own = PlaceFeedback.objects.filter(session_key=request.session.session_key)
+    latest = {row.place_id: row.liked for row in own.order_by("created_at")}
+    return (
+        [place for place, liked in latest.items() if liked],
+        [place for place, liked in latest.items() if not liked],
+    )
+
+
+def _run_planner(message, history, prefs, taste):
     agent = get_agent()
+    liked, disliked = taste
+    facts = {**prefs, "liked_places": liked, "disliked_places": disliked}
     candidates = (
-        None if settings.AGENT_BACKEND == "offline" else agent.index.search(message, k=10) or None
+        None
+        if settings.AGENT_BACKEND == "offline"
+        else agent.index.search(message, k=10, liked=liked, disliked=disliked) or None
     )
     result = agent.run(
-        message, request=dict(prefs), history=history, preferences=prefs, candidates=candidates
+        message, request=facts, history=history, preferences=prefs, candidates=candidates
     )
+    # Ratings are read fresh from the database each turn, so they are not kept in the session.
+    result["preferences"] = {k: v for k, v in result["preferences"].items() if k not in TASTE_KEYS}
     return agent, result
 
 
@@ -299,7 +320,7 @@ def api_chat(request):
     prefs = request.session.get("preferences", {}) if stateful else {}
 
     try:
-        agent, result = _run_planner(message, history, prefs)
+        agent, result = _run_planner(message, history, prefs, _taste(request, user))
     except Exception as exc:
         # Never send provider exceptions, credentials, or debug traces to the browser.
         logger.warning("Planner unavailable (%s)", type(exc).__name__)

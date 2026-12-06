@@ -185,6 +185,8 @@ class ToolBox:
                 max_minutes=limit if near else None,
                 mode=mode,
                 k=max(1, min(int(k), 10)),
+                liked=self.request.get("liked_places", ()),
+                disliked=self.request.get("disliked_places", ()),
             )
         }
 

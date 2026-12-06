@@ -1,26 +1,32 @@
 """The place catalog the planner searches: text search over places, with hours and costs.
 
 ``Catalog`` loads the curated Boston places in ``app/data/boston_places.json`` (our own data, so
-the product can ship it). ``PlaceIndex`` is the shared search logic; the research benchmark
-subclasses it to search a catalog built from the UCSD reviews (``benchmark/src/serving.py``).
+the product can ship it). ``PlaceIndex`` is the shared search logic; the research code
+subclasses it to search a catalog built from the UCSD reviews (``training/src/serving.py``).
 """
 
 import difflib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from agent.constraints import DAYS, estimate_travel_minutes, is_open, parse_hours, place_cost
 from sklearn.preprocessing import normalize
 
-DEFAULT_CATALOG = Path(__file__).resolve().parents[1] / "data" / "boston_places.json"
+from agent.constraints import DAYS, estimate_travel_minutes, is_open, parse_hours, place_cost
+from agent.ranking import AlsRanker
 
-# Relevance first; popularity and rating only break near-ties. Hand-set: there is no labelled
-# query-to-place data to tune them on.
-QUERY_WEIGHTS = {"match": 1.0, "pop": 0.15, "rating": 0.10}
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DEFAULT_CATALOG = DATA_DIR / "boston_places.json"
+# Item vectors from training/scripts/train_site_als.py; absent until a model has been trained.
+ALS_MODEL_FILE = Path(os.environ.get("ALS_MODEL_FILE") or DATA_DIR / "als_factors.npz")
+
+# Relevance first; popularity, rating and the visitor's own taste (ALS) only reorder near-ties.
+# Hand-set: there is no labelled query-to-place data to tune them on.
+QUERY_WEIGHTS = {"match": 1.0, "pop": 0.15, "rating": 0.10, "als": 0.25}
 
 
 class PlaceIndex:
@@ -33,6 +39,13 @@ class PlaceIndex:
     rating_z: np.ndarray
     hours: list
     by_id: dict
+    als: AlsRanker | None = None  # personal taste model, if one has been trained
+
+    def _taste(self, liked, disliked):
+        """How well each place fits what this visitor liked; zeros without a model or ratings."""
+        if self.als is None:
+            return np.zeros(len(self.places))
+        return self.als.scores_for(self.places["gmap_id"].tolist(), liked, disliked)
 
     def find_by_name(self, name):
         """Look a place up by (part of) its name, e.g. 'Museum of Fine Arts'. None if no match."""
@@ -69,8 +82,14 @@ class PlaceIndex:
         weekday=None,
         start_min=None,
         visit_min=60,
+        liked=(),
+        disliked=(),
     ):
-        """Rank places for a text query; optionally only places near a point / open at a time."""
+        """Rank places for a text query; optionally only places near a point / open at a time.
+
+        ``liked`` / ``disliked`` are place ids the visitor rated; they tilt the order when an ALS
+        model is loaded and are ignored otherwise.
+        """
         if k <= 0:
             return []
         q = normalize(self.vectorizer.transform([query]))
@@ -80,6 +99,7 @@ class PlaceIndex:
             w["match"] * match / (match.max() + 1e-9)
             + w["pop"] * np.clip(self.pop_z, -2, 2)
             + w["rating"] * np.clip(self.rating_z, -2, 2)
+            + w["als"] * np.clip(self._taste(liked, disliked), -2, 2)
         )
         excluded = {self.by_id[p] for p in exclude if p in self.by_id}
         results = []
@@ -144,3 +164,4 @@ class Catalog(PlaceIndex):
         self.rating_z = np.zeros(len(rows))
         self.hours = [parse_hours(h) for h in self.places["hours"]]
         self.by_id = {pid: i for i, pid in enumerate(self.places["gmap_id"])}
+        self.als = AlsRanker.load(ALS_MODEL_FILE)

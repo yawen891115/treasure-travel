@@ -1,6 +1,6 @@
 # Treasure Travel demo
 
-One self-contained page: type a trip in plain words (or set limits), and a rule-based planner builds a route over 38 Boston places on a map. Every plan is checked for opening hours, budget, finish time and walking limit. The "How it works" charts show the offline ranking benchmark from `../benchmark/results/`.
+One self-contained page: type a trip in plain words (or set limits), and a rule-based planner builds a route over 38 Boston places on a map. Every plan is checked for opening hours, budget, finish time and walking limit. The "How it works" charts show the offline ranking benchmark from `../training/results/`.
 
 ```bash
 npm ci
